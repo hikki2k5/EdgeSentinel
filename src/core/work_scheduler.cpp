@@ -77,7 +77,7 @@ void WorkScheduler::shutdown() {
         publish(WorkCompletion{
             item.connection, item.request.request_id,
             make_error_response(item.request.request_id, "UNAVAILABLE", "service is stopping"),
-            item.deadline, item.admitted_at, true, false});
+            item.deadline, item.admitted_at, true, false, std::nullopt});
     }
     for (auto& worker : workers_) {
         worker.request_stop();
@@ -90,6 +90,7 @@ void WorkScheduler::worker_loop(std::stop_token stop) {
         std::string response;
         bool failed = false;
         bool expired = false;
+        std::optional<ThresholdResult> result;
         if (clock_() >= item->deadline) {
             response = make_error_response(item->request.request_id, "DEADLINE_EXCEEDED",
                                            "expired before dispatch");
@@ -97,7 +98,8 @@ void WorkScheduler::worker_loop(std::stop_token stop) {
             expired = true;
         } else {
             try {
-                response = make_result_response(item->request, backend_->evaluate(item->request));
+                result = backend_->evaluate(item->request);
+                response = make_result_response(item->request, *result);
             } catch (const std::exception&) {
                 response = make_error_response(item->request.request_id, "INTERNAL_ERROR",
                                                "monitoring backend failed");
@@ -105,7 +107,8 @@ void WorkScheduler::worker_loop(std::stop_token stop) {
             }
         }
         publish(WorkCompletion{item->connection, item->request.request_id, std::move(response),
-                               item->deadline, item->admitted_at, failed, expired});
+                               item->deadline, item->admitted_at, failed, expired,
+                               std::move(result)});
     }
 }
 

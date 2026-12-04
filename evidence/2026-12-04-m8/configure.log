@@ -1,0 +1,15 @@
+Preset CMake variables:
+
+  BUILD_TESTING="OFF"
+  CMAKE_BUILD_TYPE="MinSizeRel"
+  CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+  CMAKE_TOOLCHAIN_FILE:FILEPATH="/mnt/d/c++/EdgeSentinel/cmake/toolchains/aarch64-linux.cmake"
+  EDGESENTINEL_WARNINGS_AS_ERRORS="ON"
+
+-- Using the multi-header code from /mnt/d/c++/EdgeSentinel/build/arm64/_deps/nlohmann_json-src/include/
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (6.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /mnt/d/c++/EdgeSentinel/build/arm64

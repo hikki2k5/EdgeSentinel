@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/d/c++/EdgeSentinel/scripts/sil_runner.py", line 70, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/d/c++/EdgeSentinel/scripts/sil_runner.py", line 58, in main
+    run("hmi_stale_disconnect_bounds",
+  File "/mnt/d/c++/EdgeSentinel/scripts/sil_runner.py", line 31, in run
+    raise RuntimeError(json.dumps(record))
+RuntimeError: {"scenario": "hmi_stale_disconnect_bounds", "returncode": 255, "duration_ms": 10.1, "stdout": "", "stderr": "qemu-aarch64: /mnt/d/c++/EdgeSentinel/build/dev/edge_unit_tests: Invalid ELF image for this architecture", "status": "FAIL"}

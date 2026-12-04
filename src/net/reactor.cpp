@@ -23,6 +23,7 @@
 #include <cstring>
 #include <deque>
 #include <iostream>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <system_error>
@@ -266,7 +267,8 @@ class Reactor::Impl final {
                 continue;
             }
             std::string response = std::move(completion.response);
-            if (std::chrono::steady_clock::now() >= completion.deadline) {
+            const bool late = std::chrono::steady_clock::now() >= completion.deadline;
+            if (late) {
                 response = make_error_response(completion.request_id, "DEADLINE_EXCEEDED",
                                                "completion exceeded deadline");
                 if (!completion.expired) {
@@ -275,6 +277,15 @@ class Reactor::Impl final {
                         ++errors_;
                     }
                 }
+            }
+            if (!late && !completion.error && completion.result.has_value()) {
+                equipment_ = completion.result->decision;
+                latest_rms_ = completion.result->rms;
+                latest_peak_ = completion.result->peak;
+            } else {
+                equipment_ = "UNKNOWN";
+                latest_rms_.reset();
+                latest_peak_.reset();
             }
             if (!queue_response(iterator->second, std::move(response), completion.request_id)) {
                 close_connection(iterator->first);
@@ -428,7 +439,10 @@ class Reactor::Impl final {
                                       busy_,
                                       expired_,
                                       orphaned_,
-                                      completed_ == 0U ? 0U : total_latency_us_ / completed_};
+                                      completed_ == 0U ? 0U : total_latency_us_ / completed_,
+                                      equipment_,
+                                      latest_rms_,
+                                      latest_peak_};
         const std::string response = make_status_response(parsed.request_id, snapshot);
         if (!queue_response(connection, response, parsed.request_id)) {
             connection.outstanding_ids.erase(parsed.request_id);
@@ -505,6 +519,9 @@ class Reactor::Impl final {
     std::uint64_t expired_{0U};
     std::uint64_t total_latency_us_{0U};
     std::size_t queue_high_water_{0U};
+    std::string equipment_{"UNKNOWN"};
+    std::optional<double> latest_rms_;
+    std::optional<double> latest_peak_;
     std::unordered_map<int, Connection> connections_;
 };
 

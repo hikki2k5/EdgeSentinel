@@ -1,72 +1,50 @@
 # EdgeSentinel
 
-EdgeSentinel is a Linux-first C++20 prototype for simulated industrial equipment monitoring.
-**M1 Linux networking is verified:** the daemon accepts bounded framed telemetry/status requests on
-loopback using nonblocking sockets and level-triggered epoll. Concurrency and the independent
-supervisor are introduced in M2 and M3; the current M1 threshold evaluation is synchronous and
-bounded. The project never controls equipment.
+EdgeSentinel is a C++20/Linux portfolio system for simulated industrial telemetry monitoring. It
+combines a bounded epoll TCP service, fixed worker pool, deterministic threshold backend,
+independent watchdog supervisor, ARM64/QEMU portability, and a read-only Qt/QML HMI source tree.
+It never controls equipment and makes no safety, hard-real-time, HIL, or physical-deployment claim.
 
-The approved retained roadmap is Linux networking, bounded concurrency, independent recovery,
-systems verification, ARM64/QEMU portability, and a read-only Qt/QML HMI with SIL-style tests.
-DSP, ONNX/AI inference, and SIMD are deferred by ADR-0001 and are not implemented dependencies.
+## Verified scope
 
-## Prerequisites
+- Networking, framing, strict JSON, bounded buffers, partial I/O, and RAII FD ownership.
+- Fair scheduling, BUSY backpressure, steady deadlines, and orphan-safe completions.
+- Heartbeat supervisor with TERM/KILL escalation and capped rolling restarts.
+- Debug, Release, ASan+UBSan, and TSan: 35/35 tests each (140/140 total).
+- Valgrind: 31 unit tests, zero errors and zero bytes in use at exit.
+- AArch64 cross-build plus QEMU networking, concurrency, and recovery scenarios.
+- Seeded software simulation: 4/4 retained scenarios.
 
-- Ubuntu 24.04 or another recent Linux distribution
-- CMake 3.24 or newer
-- Ninja
-- GCC or Clang with C++20 support
-- Git (CMake fetches pinned GoogleTest v1.15.2 for test builds)
+Qt 6 development packages are absent in the verified WSL2 environment. Optional HMI sources and
+dependency-free state tests exist, but Qt compilation/rendering and screenshot evidence are
+BLOCKED. M5–M7 DSP, ONNX/AI, and SIMD remain deferred.
 
-No Qt or ONNX Runtime installation is needed for the core build.
+## Build and run
 
-## Build and test
+Prerequisites: Ubuntu 24.04, CMake 3.24+, Ninja, a C++20 compiler, Git, and Python 3.11+.
 
 ```bash
 cmake --preset dev
 cmake --build --preset dev
 ctest --preset dev --output-on-failure
-bash scripts/verify.sh --phase 1
-```
-
-The verification entry point builds/tests Debug, Release, ASan+UBSan, and TSan in separate build
-directories. A missing required tool or unsupported environment is reported as `BLOCKED` with a
-nonzero exit status.
-
-On WSL2, the TSan test process is launched through `setarch <machine> -R` because GCC TSan cannot
-reserve its shadow-memory layout with WSL2's default ASLR. This changes only the test process memory
-layout; TSan instrumentation and failure reporting remain enabled.
-
-Run the M1 daemon after a development build:
-
-```bash
 ./build/dev/edge_daemon configs/default.conf
 ```
 
-Stop it with `SIGINT`/Ctrl-C or `SIGTERM`. The server listens only on `127.0.0.1` and uses a 4-byte
-big-endian JSON payload length. Telemetry requests require 256 finite samples at 1024 Hz; status
-requests are read-only. See `docs/PROJECT_HARNESS.md` for the exact schema and bounds.
-
-Run the verified M1 gate with:
+Run with recovery supervision:
 
 ```bash
-bash scripts/verify.sh --milestone M1
+./build/dev/edge_supervisor ./build/dev/edge_daemon configs/default.conf
+bash scripts/verify.sh --milestone M10
 ```
 
-## Formatting
+ARM64 and optional HMI:
 
 ```bash
-bash scripts/format.sh --check
+cmake --preset arm64 && cmake --build --preset arm64
+cmake -S . -B build/hmi -G Ninja -DEDGESENTINEL_BUILD_HMI=ON
 ```
 
-The project uses `.clang-format`, `.clang-tidy`, and `.editorconfig`. Python has no third-party M0
-runtime dependencies; the empty lock records that fact.
-
-## Cross-build preset
-
-`cmake --preset arm64` expects `aarch64-linux-gnu-g++`. Set `AARCH64_SYSROOT` when a separate
-sysroot is required. Retained networking/reliability QEMU validation belongs to revised M8.
-
-See `docs/PROJECT_HARNESS.md` for retained/deferred requirements, ADR-0001 for the approved scope,
-`docs/PROGRESS.md` for actual gate state, and `docs/KNOWN_LIMITATIONS.md` for blockers.
-
+The protocol is 4-byte big-endian length plus UTF-8 JSON on loopback. Telemetry contains exactly
+256 finite samples at 1024 Hz. See [the harness](docs/PROJECT_HARNESS.md),
+[architecture](docs/architecture.md), [testing](docs/TESTING.md), and
+[known limitations](docs/KNOWN_LIMITATIONS.md).

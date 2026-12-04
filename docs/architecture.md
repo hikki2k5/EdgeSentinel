@@ -33,3 +33,39 @@ independent process. The HMI is read-only and never participates in processing.
 - Deferred DSP/AI/SIMD components are absent from the retained architecture.
 
 Detailed milestone acceptance and protocol semantics are in `PROJECT_HARNESS.md`.
+
+## Component ownership
+
+```mermaid
+classDiagram
+  class Reactor { owns sockets; owns scheduler; writes responses }
+  class WorkScheduler { bounded priority queue; fixed jthreads; eventfd completions }
+  class ThresholdBackend { deterministic RMS and peak }
+  class Supervisor { owns daemon child; heartbeat watchdog; restart budget }
+  class MonitorClient { async status polling; stale/reconnect state }
+  Reactor *-- WorkScheduler
+  WorkScheduler *-- ThresholdBackend
+  Supervisor --> Reactor : process/heartbeat
+  MonitorClient --> Reactor : read-only TCP
+```
+
+## Request sequence
+
+```mermaid
+sequenceDiagram
+  participant C as Client/HMI
+  participant R as epoll reactor
+  participant Q as bounded queue
+  participant W as worker
+  C->>R: framed request
+  R->>R: validate generation/deadline
+  alt capacity available
+    R->>Q: nonblocking admission
+    Q->>W: fair dispatch
+    W->>R: completion + eventfd
+    R->>R: validate generation/deadline
+    R-->>C: terminal response
+  else saturated
+    R-->>C: BUSY / UNKNOWN
+  end
+```

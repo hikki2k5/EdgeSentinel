@@ -52,6 +52,9 @@ struct StatusSnapshot final {
     std::uint64_t expired{};
     std::uint64_t orphaned{};
     std::uint64_t average_latency_us{};
+    std::string equipment{"UNKNOWN"};
+    std::optional<double> rms;
+    std::optional<double> peak;
 };
 
 [[nodiscard]] ParseResult parse_request(std::string_view payload);

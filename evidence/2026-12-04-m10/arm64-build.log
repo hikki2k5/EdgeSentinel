@@ -1,0 +1,6 @@
+[1/6] Building CXX object CMakeFiles/edge_core.dir/src/core/work_scheduler.cpp.o
+[2/6] Building CXX object CMakeFiles/edge_core.dir/src/net/reactor.cpp.o
+[3/6] Building CXX object CMakeFiles/edge_core.dir/src/core/protocol.cpp.o
+[4/6] Linking CXX static library libedge_core.a
+[5/6] Linking CXX executable edge_supervisor
+[6/6] Linking CXX executable edge_daemon

@@ -11,8 +11,11 @@
 - WSL2's default ASLR conflicts with GCC 13 ThreadSanitizer shadow-memory reservation. The CMake
   harness detects WSL2 and disables ASLR only for the TSan test process via `setarch`; sanitizer
   instrumentation remains active. Native Linux does not use this launcher.
-- ARM64 evidence before revised M8 validates only the earlier scaffold; no physical ARM deployment
-  or representative ARM performance is claimed.
+- Revised M8 validates AArch64 cross-build and QEMU user-mode behavior only. There is no physical
+  ARM device, HIL, power, driver, or representative ARM performance evidence.
+- Qt 6 development packages and `Qt6Config.cmake` were absent in WSL2. The optional HMI source was
+  not compiled or rendered; headless smoke, GUI responsiveness, and screenshot remain BLOCKED.
+- The release benchmark is a WSL2 loopback workload. It is not a production capacity guarantee.
 - The GitHub Actions workflow is defined, but no external hosted CI run was observed in this
   uncommitted initial repository. Equivalent Linux build and sanitizer commands passed in WSL2.
 - `clang-tidy` completed with exit 0 but reported advisory style warnings, principally trailing

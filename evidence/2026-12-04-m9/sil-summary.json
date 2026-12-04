@@ -1,0 +1,38 @@
+{
+  "seed": 20261204,
+  "kind": "software simulation",
+  "scenarios": [
+    {
+      "scenario": "nominal_warning_invalid_reconnect",
+      "returncode": 0,
+      "duration_ms": 577.2,
+      "stdout": "M1 network integration scenarios: PASS",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "scenario": "overload_deadline_disconnect",
+      "returncode": 0,
+      "duration_ms": 1106.8,
+      "stdout": "M2 concurrency integration scenarios: PASS",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "scenario": "crash_watchdog_recovery",
+      "returncode": 0,
+      "duration_ms": 976.6,
+      "stdout": "M3 supervisor integration scenarios: PASS",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "scenario": "hmi_stale_disconnect_bounds",
+      "returncode": 0,
+      "duration_ms": 26.4,
+      "stdout": "Running main() from /mnt/d/c++/EdgeSentinel/build/dev/_deps/googletest-src/googletest/src/gtest_main.cc\nNote: Google Test filter = HmiStateTest.*\n[==========] Running 2 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 2 tests from HmiStateTest\n[ RUN      ] HmiStateTest.DisconnectAndStalenessNeverLookHealthy\n[       OK ] HmiStateTest.DisconnectAndStalenessNeverLookHealthy (0 ms)\n[ RUN      ] HmiStateTest.HistoriesAndEventsRemainBounded\n[       OK ] HmiStateTest.HistoriesAndEventsRemainBounded (0 ms)\n[----------] 2 tests from HmiStateTest (0 ms total)\n\n[----------] Global test environment tear-down\n[==========] 2 tests from 1 test suite ran. (0 ms total)\n[  PASSED  ] 2 tests.",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ]
+}

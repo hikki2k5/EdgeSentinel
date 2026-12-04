@@ -1,0 +1,11 @@
+format check: PASS
+git diff check: PASS
+tracked build artifacts: none
+Available configure presets:
+
+  "dev"     - Development (Debug)
+  "release" - Release
+  "asan"    - ASan and UBSan
+  "tsan"    - ThreadSanitizer
+  "edge"    - Minimal edge core
+  "arm64"   - ARM64 cross-build

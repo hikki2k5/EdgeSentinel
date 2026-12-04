@@ -11,6 +11,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <thread>
 #include <vector>
@@ -38,6 +39,7 @@ struct WorkCompletion final {
     std::chrono::steady_clock::time_point admitted_at;
     bool error{};
     bool expired{};
+    std::optional<ThresholdResult> result;
 };
 
 class IMonitoringBackend {

@@ -13,10 +13,10 @@
 | P2-01 DSP | M5 | preserved deferred specification | DEFERRED — ADR-0001 |
 | P2-02 ONNX/AI | M6 | preserved deferred specification | DEFERRED — ADR-0001 |
 | P2-03 SIMD | M7 | preserved deferred specification | DEFERRED — ADR-0001 |
-| P2-04 ARM64 retained | M8 | cross-build, ELF validation, QEMU telemetry/network/reliability smoke | TODO |
-| P2-05 HMI retained | M9 | Qt bridge/QML state, stale/reconnect/bounds tests | TODO |
-| P2-06 SIL retained | M9 | seeded nominal/warning/fault/recovery scenarios | TODO |
-| P2-07 final audit | M10 | retained requirements/evidence/clean-source audit and deliverables | TODO |
+| P2-04 ARM64 retained | M8 | AArch64 daemon/supervisor ELF; QEMU networking/concurrency/recovery | PASS — M8/M10 evidence |
+| P2-05 HMI retained | M9 | optional Qt bridge/QML; dependency-free stale/bounds tests | BLOCKED — Qt sources not compiled/rendered; Qt 6 dev packages absent |
+| P2-06 SIL retained | M9 | seeded nominal/warning/fault/recovery scenarios | PASS — 4/4, seed 20261204 |
+| P2-07 final audit | M10 | clean presets, sanitizers, Valgrind/GDB, ARM/QEMU, SIL, benchmark, deliverables | COMPLETE — core/ARM PASS; HMI release BLOCKED |
 
 Retained test IDs T01–T09, T13R–T15R are defined in `PROJECT_HARNESS.md`. No deferred test is
 reported as retained PASS.

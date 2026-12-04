@@ -19,6 +19,7 @@ FetchContent_MakeAvailable(nlohmann_json)
 find_package(Threads REQUIRED)
 
 option(EDGESENTINEL_WARNINGS_AS_ERRORS "Treat project warnings as errors" ON)
+option(EDGESENTINEL_BUILD_HMI "Build the optional Qt 6 read-only HMI" OFF)
 set(EDGESENTINEL_SANITIZER "none" CACHE STRING "Sanitizer: none, address, or thread")
 set_property(CACHE EDGESENTINEL_SANITIZER PROPERTY STRINGS none address thread)
 
@@ -73,6 +74,16 @@ target_link_libraries(edge_daemon PRIVATE EdgeSentinel::core)
 add_executable(edge_supervisor apps/supervisor/main.cpp)
 target_link_libraries(edge_supervisor PRIVATE EdgeSentinel::core)
 
+if(EDGESENTINEL_BUILD_HMI)
+  find_package(Qt6 6.4 REQUIRED COMPONENTS Core Network Qml Quick)
+  qt_standard_project_setup()
+  qt_add_executable(edge_hmi apps/hmi/main.cpp apps/hmi/monitor_client.cpp)
+  target_include_directories(edge_hmi PRIVATE apps/hmi)
+  target_link_libraries(edge_hmi PRIVATE Qt6::Core Qt6::Network Qt6::Qml Qt6::Quick)
+  set_source_files_properties(apps/hmi/Main.qml PROPERTIES QT_RESOURCE_ALIAS Main.qml)
+  qt_add_qml_module(edge_hmi URI EdgeSentinelHmi VERSION 1.0 QML_FILES apps/hmi/Main.qml)
+endif()
+
 if(BUILD_TESTING)
   # GoogleTest is pinned to its upstream v1.15.2 release tag. The dependency is
   # fetched only for test builds; edge_core and both executables have no ORT/Qt dependency.
@@ -88,6 +99,7 @@ if(BUILD_TESTING)
   add_executable(edge_unit_tests
     tests/unit/config_test.cpp
     tests/unit/frame_decoder_test.cpp
+    tests/unit/hmi_state_test.cpp
     tests/unit/protocol_test.cpp
     tests/unit/work_scheduler_test.cpp
     tests/unit/unique_fd_test.cpp)
@@ -134,11 +146,19 @@ if(BUILD_TESTING)
               --supervisor "$<TARGET_FILE:edge_supervisor>"
               --daemon "$<TARGET_FILE:edge_daemon>")
     set_tests_properties(edge_supervisor_integration PROPERTIES TIMEOUT 30)
+    add_test(
+      NAME edge_sil_integration
+      COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/scripts/sil_runner.py"
+              --daemon "$<TARGET_FILE:edge_daemon>"
+              --supervisor "$<TARGET_FILE:edge_supervisor>"
+              --unit-tests "$<TARGET_FILE:edge_unit_tests>"
+              --source-dir "${CMAKE_CURRENT_SOURCE_DIR}")
+    set_tests_properties(edge_sil_integration PROPERTIES TIMEOUT 60)
     if(EDGESENTINEL_TSAN_TEST_LAUNCHER)
       string(JOIN " " EDGESENTINEL_TSAN_DAEMON_LAUNCHER
         ${EDGESENTINEL_TSAN_TEST_LAUNCHER})
       set_tests_properties(edge_network_integration edge_concurrency_integration
-        edge_supervisor_integration PROPERTIES
+        edge_supervisor_integration edge_sil_integration PROPERTIES
         ENVIRONMENT "EDGESENTINEL_DAEMON_LAUNCHER=${EDGESENTINEL_TSAN_DAEMON_LAUNCHER}")
     endif()
   endif()
