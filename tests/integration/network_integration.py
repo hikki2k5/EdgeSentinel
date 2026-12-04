@@ -170,10 +170,10 @@ def exercise_multiple_and_slow_clients(port: int) -> None:
             client.close()
 
     with connect(port) as slow_reader:
-        combined = b"".join(encode(telemetry(f"slow-{index}")) for index in range(20))
+        combined = b"".join(encode(status(f"slow-{index}")) for index in range(8))
         slow_reader.sendall(combined)
         time.sleep(0.05)
-        for index in range(20):
+        for index in range(8):
             assert receive(slow_reader)["request_id"] == f"slow-{index}"
 
 
@@ -212,6 +212,10 @@ def write_config(path: Path, port: int) -> None:
                 "max_frame_bytes=65536",
                 "max_input_bytes=131072",
                 "max_output_bytes=4096",
+                "max_pending_jobs=256",
+                "max_outstanding_per_client=8",
+                "request_deadline_ms=100",
+                "processing_delay_ms=0",
                 "warning_peak=1.0",
                 "",
             ]

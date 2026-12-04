@@ -3,6 +3,7 @@
 #include "edgesentinel/frame_decoder.hpp"
 #include "edgesentinel/protocol.hpp"
 #include "edgesentinel/unique_fd.hpp"
+#include "edgesentinel/work_scheduler.hpp"
 
 #include <arpa/inet.h>
 #include <errno.h>
@@ -13,6 +14,8 @@
 #include <sys/epoll.h>
 #include <sys/signalfd.h>
 #include <sys/socket.h>
+#include <sys/timerfd.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <array>
@@ -67,13 +70,21 @@ struct Connection final {
 
 class Reactor::Impl final {
   public:
-    explicit Impl(ServiceConfig config) : config_(std::move(config)) {
+    explicit Impl(ServiceConfig config, int heartbeat_fd)
+        : config_(std::move(config)), heartbeat_fd_(heartbeat_fd) {
         create_listener();
         create_epoll();
         create_signal_fd();
+        create_heartbeat_timer();
+        scheduler_ = std::make_unique<WorkScheduler>(
+            config_.worker_threads, config_.max_pending_jobs,
+            std::make_unique<ThresholdBackend>(
+                config_.warning_peak, std::chrono::milliseconds(config_.processing_delay_ms)));
+        add_to_epoll(scheduler_->completion_fd(), EPOLLIN);
     }
 
     ~Impl() {
+        scheduler_.reset();
         if (signal_mask_installed_) {
             static_cast<void>(::pthread_sigmask(SIG_SETMASK, &old_signal_mask_, nullptr));
         }
@@ -94,13 +105,18 @@ class Reactor::Impl final {
                 const epoll_event event = events[static_cast<std::size_t>(index)];
                 if (event.data.fd == signal_fd_.get()) {
                     consume_signal();
+                } else if (heartbeat_timer_ && event.data.fd == heartbeat_timer_.get()) {
+                    emit_heartbeat();
                 } else if (event.data.fd == listener_fd_.get()) {
                     accept_connections();
+                } else if (event.data.fd == scheduler_->completion_fd()) {
+                    consume_completions();
                 } else {
                     handle_connection_event(event.data.fd, event.events);
                 }
             }
         }
+        scheduler_->shutdown();
         connections_.clear();
         return 0;
     }
@@ -144,7 +160,7 @@ class Reactor::Impl final {
     void create_signal_fd() {
         sigset_t mask{};
         if (::sigemptyset(&mask) < 0 || ::sigaddset(&mask, SIGINT) < 0 ||
-            ::sigaddset(&mask, SIGTERM) < 0) {
+            ::sigaddset(&mask, SIGTERM) < 0 || ::sigaddset(&mask, SIGPIPE) < 0) {
             throw_system_error("sigset setup");
         }
         const int mask_result = ::pthread_sigmask(SIG_BLOCK, &mask, &old_signal_mask_);
@@ -164,6 +180,38 @@ class Reactor::Impl final {
             static_cast<void>(::pthread_sigmask(SIG_SETMASK, &old_signal_mask_, nullptr));
             signal_mask_installed_ = false;
             throw;
+        }
+    }
+
+    void create_heartbeat_timer() {
+        if (!heartbeat_fd_) {
+            return;
+        }
+        heartbeat_timer_.reset(::timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC));
+        if (!heartbeat_timer_) {
+            throw_system_error("timerfd_create");
+        }
+        const auto interval = std::chrono::milliseconds(config_.heartbeat_interval_ms);
+        itimerspec timer{};
+        timer.it_interval.tv_sec = interval.count() / 1000;
+        timer.it_interval.tv_nsec = (interval.count() % 1000) * 1000000;
+        timer.it_value = timer.it_interval;
+        if (::timerfd_settime(heartbeat_timer_.get(), 0, &timer, nullptr) < 0) {
+            throw_system_error("timerfd_settime");
+        }
+        add_to_epoll(heartbeat_timer_.get(), EPOLLIN);
+    }
+
+    void emit_heartbeat() {
+        std::uint64_t expirations{};
+        if (::read(heartbeat_timer_.get(), &expirations, sizeof(expirations)) < 0 &&
+            errno != EAGAIN && errno != EWOULDBLOCK) {
+            throw_system_error("read(timerfd)");
+        }
+        constexpr std::uint8_t heartbeat = 1U;
+        const ssize_t result = ::write(heartbeat_fd_.get(), &heartbeat, sizeof(heartbeat));
+        if (result < 0 && errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR) {
+            stopping_ = true;
         }
     }
 
@@ -195,6 +243,44 @@ class Reactor::Impl final {
             stopping_ = true;
         } else if (bytes < 0 && errno != EAGAIN && errno != EWOULDBLOCK) {
             throw_system_error("read(signalfd)");
+        }
+    }
+
+    void consume_completions() {
+        for (auto& completion : scheduler_->take_completions()) {
+            ++completed_;
+            const auto latency = std::chrono::duration_cast<std::chrono::microseconds>(
+                std::chrono::steady_clock::now() - completion.admitted_at);
+            total_latency_us_ +=
+                static_cast<std::uint64_t>(std::max<std::int64_t>(latency.count(), 0));
+            if (completion.error) {
+                ++errors_;
+            }
+            if (completion.expired) {
+                ++expired_;
+            }
+            const auto iterator = connections_.find(completion.connection.descriptor);
+            if (iterator == connections_.end() ||
+                iterator->second.generation != completion.connection.generation) {
+                ++orphaned_;
+                continue;
+            }
+            std::string response = std::move(completion.response);
+            if (std::chrono::steady_clock::now() >= completion.deadline) {
+                response = make_error_response(completion.request_id, "DEADLINE_EXCEEDED",
+                                               "completion exceeded deadline");
+                if (!completion.expired) {
+                    ++expired_;
+                    if (!completion.error) {
+                        ++errors_;
+                    }
+                }
+            }
+            if (!queue_response(iterator->second, std::move(response), completion.request_id)) {
+                close_connection(iterator->first);
+                continue;
+            }
+            update_interest(iterator->second);
         }
     }
 
@@ -298,16 +384,53 @@ class Reactor::Impl final {
                                   {});
         }
 
-        connection.outstanding_ids.insert(parsed.request_id);
-        std::string response;
         if (const auto* telemetry = std::get_if<TelemetryRequest>(&*parsed.request)) {
-            response = make_result_response(*telemetry,
-                                            evaluate_threshold(*telemetry, config_.warning_peak));
-        } else {
-            response =
-                make_status_response(parsed.request_id, connections_.size(), received_, invalid_);
+            if (connection.outstanding_ids.size() >= config_.max_outstanding_per_client) {
+                ++busy_;
+                ++errors_;
+                return queue_response(connection,
+                                      make_error_response(parsed.request_id, "BUSY",
+                                                          "per-client outstanding limit reached"),
+                                      {});
+            }
+            const auto admitted_at = std::chrono::steady_clock::now();
+            WorkItem item{ConnectionToken{connection.fd.get(), connection.generation}, *telemetry,
+                          admitted_at + std::chrono::milliseconds(config_.request_deadline_ms),
+                          admitted_at};
+            const QueuePriority priority = telemetry->priority == RequestPriority::high
+                                               ? QueuePriority::high
+                                               : QueuePriority::normal;
+            if (!scheduler_->try_submit(std::move(item), priority)) {
+                ++busy_;
+                ++errors_;
+                return queue_response(
+                    connection,
+                    make_error_response(parsed.request_id, "BUSY", "global work capacity reached"),
+                    {});
+            }
+            ++admitted_;
+            queue_high_water_ = std::max(queue_high_water_, scheduler_->queue_depth());
+            connection.outstanding_ids.insert(parsed.request_id);
+            return true;
         }
-        if (!queue_response(connection, std::move(response), parsed.request_id)) {
+
+        connection.outstanding_ids.insert(parsed.request_id);
+        const StatusSnapshot snapshot{connections_.size(),
+                                      scheduler_->queue_depth(),
+                                      scheduler_->queue_capacity(),
+                                      queue_high_water_,
+                                      config_.worker_threads,
+                                      received_,
+                                      invalid_,
+                                      admitted_,
+                                      completed_,
+                                      errors_,
+                                      busy_,
+                                      expired_,
+                                      orphaned_,
+                                      completed_ == 0U ? 0U : total_latency_us_ / completed_};
+        const std::string response = make_status_response(parsed.request_id, snapshot);
+        if (!queue_response(connection, response, parsed.request_id)) {
             connection.outstanding_ids.erase(parsed.request_id);
             return false;
         }
@@ -362,19 +485,31 @@ class Reactor::Impl final {
     }
 
     ServiceConfig config_;
+    std::unique_ptr<WorkScheduler> scheduler_;
     UniqueFd listener_fd_;
     UniqueFd epoll_fd_;
     UniqueFd signal_fd_;
+    UniqueFd heartbeat_fd_;
+    UniqueFd heartbeat_timer_;
     sigset_t old_signal_mask_{};
     bool signal_mask_installed_{false};
     bool stopping_{false};
     std::uint64_t next_generation_{1U};
     std::uint64_t received_{0U};
     std::uint64_t invalid_{0U};
+    std::uint64_t orphaned_{0U};
+    std::uint64_t admitted_{0U};
+    std::uint64_t completed_{0U};
+    std::uint64_t errors_{0U};
+    std::uint64_t busy_{0U};
+    std::uint64_t expired_{0U};
+    std::uint64_t total_latency_us_{0U};
+    std::size_t queue_high_water_{0U};
     std::unordered_map<int, Connection> connections_;
 };
 
-Reactor::Reactor(ServiceConfig config) : impl_(std::make_unique<Impl>(std::move(config))) {}
+Reactor::Reactor(ServiceConfig config, int heartbeat_fd)
+    : impl_(std::make_unique<Impl>(std::move(config), heartbeat_fd)) {}
 Reactor::~Reactor() = default;
 Reactor::Reactor(Reactor&&) noexcept = default;
 Reactor& Reactor::operator=(Reactor&&) noexcept = default;

@@ -4,9 +4,9 @@
 |---|---|---|---|---|
 | M0 | P1-01 | PASS | `40cb536`; `evidence/2026-12-04-m0/` | Hosted CI not observed |
 | M1 | P1-02, P1-03 | PASS | `evidence/2026-12-04-m1/`; checkpoint message `checkpoint: verified M1 Linux networking` | Threshold work remains synchronous until M2 |
-| M2 | P1-04, P1-05 | TODO | — | Concurrency not started |
-| M3 | P1-06, P1-07 | TODO | — | Recovery not started |
-| M4 | P1-08 | TODO | — | Systems release gate not started |
+| M2 | P1-04, P1-05 | PASS | M4 regression evidence | No cancellation of an already-running backend call; delay is bounded by configuration |
+| M3 | P1-06, P1-07 | PASS | M4 regression evidence | Supervisor policy is single-child/local-only |
+| M4 | P1-08 | PASS | `evidence/2026-12-04-m4/` | WSL2 measurement only; not production or hard-real-time evidence |
 | M5 | P2-01 | DEFERRED | ADR-0001 | Not in approved scope |
 | M6 | P2-02 | DEFERRED | ADR-0001 | Not in approved scope |
 | M7 | P2-03 | DEFERRED | ADR-0001 | Not in approved scope |

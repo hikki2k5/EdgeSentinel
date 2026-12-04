@@ -98,6 +98,26 @@ ServiceConfig parse_config(std::istream& input) {
             config.max_input_bytes = parse_unsigned(value, key, 4, 2U * 1024U * 1024U);
         } else if (key == "max_output_bytes") {
             config.max_output_bytes = parse_unsigned(value, key, 4, 2U * 1024U * 1024U);
+        } else if (key == "max_pending_jobs") {
+            config.max_pending_jobs = parse_unsigned(value, key, 1, 65536U);
+        } else if (key == "max_outstanding_per_client") {
+            config.max_outstanding_per_client = parse_unsigned(value, key, 1, 1024U);
+        } else if (key == "request_deadline_ms") {
+            config.request_deadline_ms = parse_unsigned(value, key, 1, 60000U);
+        } else if (key == "processing_delay_ms") {
+            config.processing_delay_ms = parse_unsigned(value, key, 0, 1000U);
+        } else if (key == "heartbeat_interval_ms") {
+            config.heartbeat_interval_ms = parse_unsigned(value, key, 10, 60000U);
+        } else if (key == "heartbeat_timeout_ms") {
+            config.heartbeat_timeout_ms = parse_unsigned(value, key, 20, 120000U);
+        } else if (key == "shutdown_grace_ms") {
+            config.shutdown_grace_ms = parse_unsigned(value, key, 10, 60000U);
+        } else if (key == "max_restarts") {
+            config.max_restarts = parse_unsigned(value, key, 1, 100U);
+        } else if (key == "restart_window_ms") {
+            config.restart_window_ms = parse_unsigned(value, key, 100, 3600000U);
+        } else if (key == "restart_backoff_ms") {
+            config.restart_backoff_ms = parse_unsigned(value, key, 10, 60000U);
         } else if (key == "warning_peak") {
             config.warning_peak = parse_positive_double(value, key);
         } else {
@@ -107,6 +127,9 @@ ServiceConfig parse_config(std::istream& input) {
 
     if (config.max_input_bytes < config.max_frame_bytes + 4U) {
         throw ConfigError("max_input_bytes must hold one complete frame");
+    }
+    if (config.heartbeat_timeout_ms <= config.heartbeat_interval_ms) {
+        throw ConfigError("heartbeat_timeout_ms must exceed heartbeat_interval_ms");
     }
     return config;
 }

@@ -1,0 +1,96 @@
+==10806== Memcheck, a memory error detector
+==10806== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==10806== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==10806== Command: build/release/edge_unit_tests
+==10806== 
+Running main() from /mnt/d/c++/EdgeSentinel/build/release/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 29 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 10 tests from ConfigTest
+[ RUN      ] ConfigTest.UsesDocumentedDefaults
+[       OK ] ConfigTest.UsesDocumentedDefaults (22 ms)
+[ RUN      ] ConfigTest.LoadsDeterministicFixture
+[       OK ] ConfigTest.LoadsDeterministicFixture (65 ms)
+[ RUN      ] ConfigTest.RejectsUnknownKey
+[       OK ] ConfigTest.RejectsUnknownKey (37 ms)
+[ RUN      ] ConfigTest.RejectsDuplicateKey
+[       OK ] ConfigTest.RejectsDuplicateKey (3 ms)
+[ RUN      ] ConfigTest.RejectsMalformedLine
+[       OK ] ConfigTest.RejectsMalformedLine (4 ms)
+[ RUN      ] ConfigTest.RejectsOutOfRangeValues
+[       OK ] ConfigTest.RejectsOutOfRangeValues (6 ms)
+[ RUN      ] ConfigTest.RejectsInvalidNetworkBoundsAndThreshold
+[       OK ] ConfigTest.RejectsInvalidNetworkBoundsAndThreshold (9 ms)
+[ RUN      ] ConfigTest.RejectsNonLoopbackBootstrapBind
+[       OK ] ConfigTest.RejectsNonLoopbackBootstrapBind (2 ms)
+[ RUN      ] ConfigTest.RejectsOversizedInput
+[       OK ] ConfigTest.RejectsOversizedInput (2 ms)
+[ RUN      ] ConfigTest.RejectsMissingFile
+[       OK ] ConfigTest.RejectsMissingFile (4 ms)
+[----------] 10 tests from ConfigTest (194 ms total)
+
+[----------] 4 tests from FrameDecoderTest
+[ RUN      ] FrameDecoderTest.AcceptsFragmentedHeaderAndBody
+[       OK ] FrameDecoderTest.AcceptsFragmentedHeaderAndBody (7 ms)
+[ RUN      ] FrameDecoderTest.ExtractsCoalescedFrames
+[       OK ] FrameDecoderTest.ExtractsCoalescedFrames (5 ms)
+[ RUN      ] FrameDecoderTest.RejectsZeroAndOversizedLengths
+[       OK ] FrameDecoderTest.RejectsZeroAndOversizedLengths (2 ms)
+[ RUN      ] FrameDecoderTest.EnforcesInputBufferBound
+[       OK ] FrameDecoderTest.EnforcesInputBufferBound (2 ms)
+[----------] 4 tests from FrameDecoderTest (30 ms total)
+
+[----------] 8 tests from ProtocolTest
+[ RUN      ] ProtocolTest.ParsesAndEvaluatesNormalTelemetry
+[       OK ] ProtocolTest.ParsesAndEvaluatesNormalTelemetry (89 ms)
+[ RUN      ] ProtocolTest.WarningThresholdIsInclusive
+[       OK ] ProtocolTest.WarningThresholdIsInclusive (9 ms)
+[ RUN      ] ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples
+[       OK ] ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples (6 ms)
+[ RUN      ] ProtocolTest.ParsesStrictStatusRequest
+[       OK ] ProtocolTest.ParsesStrictStatusRequest (4 ms)
+[ RUN      ] ProtocolTest.RejectsUnknownFieldsAndInvalidSamples
+[       OK ] ProtocolTest.RejectsUnknownFieldsAndInvalidSamples (37 ms)
+[ RUN      ] ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson
+[       OK ] ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson (25 ms)
+[ RUN      ] ProtocolTest.FailureResponseNeverLooksHealthy
+[       OK ] ProtocolTest.FailureResponseNeverLooksHealthy (16 ms)
+[ RUN      ] ProtocolTest.FramesSerializedPayload
+[       OK ] ProtocolTest.FramesSerializedPayload (2 ms)
+[----------] 8 tests from ProtocolTest (216 ms total)
+
+[----------] 2 tests from BoundedPriorityQueueTest
+[ RUN      ] BoundedPriorityQueueTest.EnforcesCapacityAndClosure
+[       OK ] BoundedPriorityQueueTest.EnforcesCapacityAndClosure (10 ms)
+[ RUN      ] BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation
+[       OK ] BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation (6 ms)
+[----------] 2 tests from BoundedPriorityQueueTest (24 ms total)
+
+[----------] 2 tests from WorkSchedulerTest
+[ RUN      ] WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend
+[       OK ] WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend (89 ms)
+[ RUN      ] WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission
+[       OK ] WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission (28 ms)
+[----------] 2 tests from WorkSchedulerTest (127 ms total)
+
+[----------] 3 tests from UniqueFdTest
+[ RUN      ] UniqueFdTest.OwnsAndClosesDescriptor
+[       OK ] UniqueFdTest.OwnsAndClosesDescriptor (3 ms)
+[ RUN      ] UniqueFdTest.MoveTransfersSingleOwnership
+[       OK ] UniqueFdTest.MoveTransfersSingleOwnership (2 ms)
+[ RUN      ] UniqueFdTest.ReleaseRelinquishesOwnership
+[       OK ] UniqueFdTest.ReleaseRelinquishesOwnership (2 ms)
+[----------] 3 tests from UniqueFdTest (16 ms total)
+
+[----------] Global test environment tear-down
+[==========] 29 tests from 6 test suites ran. (666 ms total)
+[  PASSED  ] 29 tests.
+==10806== 
+==10806== HEAP SUMMARY:
+==10806==     in use at exit: 0 bytes in 0 blocks
+==10806==   total heap usage: 1,875 allocs, 1,875 frees, 1,072,424 bytes allocated
+==10806== 
+==10806== All heap blocks were freed -- no leaks are possible
+==10806== 
+==10806== For lists of detected and suppressed errors, rerun with: -s
+==10806== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

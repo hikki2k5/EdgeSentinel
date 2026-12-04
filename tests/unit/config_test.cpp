@@ -19,6 +19,13 @@ TEST(ConfigTest, UsesDocumentedDefaults) {
     EXPECT_EQ(config.max_frame_bytes, 64U * 1024U);
     EXPECT_EQ(config.max_input_bytes, 128U * 1024U);
     EXPECT_EQ(config.max_output_bytes, 128U * 1024U);
+    EXPECT_EQ(config.max_pending_jobs, 256U);
+    EXPECT_EQ(config.max_outstanding_per_client, 8U);
+    EXPECT_EQ(config.request_deadline_ms, 100U);
+    EXPECT_EQ(config.processing_delay_ms, 0U);
+    EXPECT_EQ(config.heartbeat_interval_ms, 500U);
+    EXPECT_EQ(config.heartbeat_timeout_ms, 2000U);
+    EXPECT_EQ(config.max_restarts, 5U);
     EXPECT_DOUBLE_EQ(config.warning_peak, 1.0);
 }
 
@@ -33,6 +40,13 @@ TEST(ConfigTest, LoadsDeterministicFixture) {
     EXPECT_EQ(config.max_frame_bytes, 4096U);
     EXPECT_EQ(config.max_input_bytes, 8192U);
     EXPECT_EQ(config.max_output_bytes, 8192U);
+    EXPECT_EQ(config.max_pending_jobs, 32U);
+    EXPECT_EQ(config.max_outstanding_per_client, 4U);
+    EXPECT_EQ(config.request_deadline_ms, 250U);
+    EXPECT_EQ(config.processing_delay_ms, 0U);
+    EXPECT_EQ(config.heartbeat_interval_ms, 100U);
+    EXPECT_EQ(config.heartbeat_timeout_ms, 500U);
+    EXPECT_EQ(config.max_restarts, 3U);
     EXPECT_DOUBLE_EQ(config.warning_peak, 0.75);
 }
 
@@ -64,7 +78,11 @@ TEST(ConfigTest, RejectsOutOfRangeValues) {
 TEST(ConfigTest, RejectsInvalidNetworkBoundsAndThreshold) {
     for (const std::string value :
          {"max_frame_bytes=0\n", "max_input_bytes=3\n", "max_output_bytes=0\n", "warning_peak=0\n",
-          "warning_peak=nan\n", "max_frame_bytes=65536\nmax_input_bytes=4096\n"}) {
+          "warning_peak=nan\n", "max_pending_jobs=0\n", "max_outstanding_per_client=0\n",
+          "request_deadline_ms=0\n", "processing_delay_ms=1001\n", "heartbeat_interval_ms=0\n",
+          "heartbeat_timeout_ms=10\n", "shutdown_grace_ms=0\n", "max_restarts=0\n",
+          "restart_window_ms=10\n", "restart_backoff_ms=0\n",
+          "max_frame_bytes=65536\nmax_input_bytes=4096\n"}) {
         std::istringstream input{value};
         EXPECT_THROW(static_cast<void>(edgesentinel::parse_config(input)),
                      edgesentinel::ConfigError)

@@ -160,12 +160,26 @@ std::string make_result_response(const TelemetryRequest& request, const Threshol
         .dump();
 }
 
-std::string make_status_response(std::string_view request_id, std::size_t active_clients,
-                                 std::uint64_t received, std::uint64_t invalid) {
-    return Json{
-        {"version", 1},         {"type", "status"},        {"request_id", request_id},
-        {"status", "OK"},       {"daemon_state", "READY"}, {"active_clients", active_clients},
-        {"received", received}, {"invalid", invalid}}
+std::string make_status_response(std::string_view request_id, const StatusSnapshot& snapshot) {
+    return Json{{"version", 1},
+                {"type", "status"},
+                {"request_id", request_id},
+                {"status", "OK"},
+                {"daemon_state", "READY"},
+                {"active_clients", snapshot.active_clients},
+                {"queue_depth", snapshot.queue_depth},
+                {"queue_capacity", snapshot.queue_capacity},
+                {"queue_high_water", snapshot.queue_high_water},
+                {"workers", snapshot.workers},
+                {"received", snapshot.received},
+                {"invalid", snapshot.invalid},
+                {"admitted", snapshot.admitted},
+                {"completed", snapshot.completed},
+                {"errors", snapshot.errors},
+                {"busy", snapshot.busy},
+                {"expired", snapshot.expired},
+                {"orphaned", snapshot.orphaned},
+                {"average_latency_us", snapshot.average_latency_us}}
         .dump();
 }
 

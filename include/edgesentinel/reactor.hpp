@@ -8,7 +8,7 @@ namespace edgesentinel {
 
 class Reactor final {
   public:
-    explicit Reactor(ServiceConfig config);
+    explicit Reactor(ServiceConfig config, int heartbeat_fd = -1);
     ~Reactor();
 
     Reactor(const Reactor&) = delete;

@@ -57,6 +57,7 @@ endif()
 add_library(edge_core STATIC
   src/core/config.cpp
   src/core/protocol.cpp
+  src/core/work_scheduler.cpp
   src/net/frame_decoder.cpp
   src/net/reactor.cpp)
 add_library(EdgeSentinel::core ALIAS edge_core)
@@ -88,6 +89,7 @@ if(BUILD_TESTING)
     tests/unit/config_test.cpp
     tests/unit/frame_decoder_test.cpp
     tests/unit/protocol_test.cpp
+    tests/unit/work_scheduler_test.cpp
     tests/unit/unique_fd_test.cpp)
   target_link_libraries(edge_unit_tests PRIVATE EdgeSentinel::core GTest::gtest_main)
   target_compile_definitions(edge_unit_tests PRIVATE
@@ -119,10 +121,24 @@ if(BUILD_TESTING)
               "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/network_integration.py"
               --daemon "$<TARGET_FILE:edge_daemon>")
     set_tests_properties(edge_network_integration PROPERTIES TIMEOUT 30)
+    add_test(
+      NAME edge_concurrency_integration
+      COMMAND "${Python3_EXECUTABLE}"
+              "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/concurrency_integration.py"
+              --daemon "$<TARGET_FILE:edge_daemon>")
+    set_tests_properties(edge_concurrency_integration PROPERTIES TIMEOUT 30)
+    add_test(
+      NAME edge_supervisor_integration
+      COMMAND "${Python3_EXECUTABLE}"
+              "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/supervisor_integration.py"
+              --supervisor "$<TARGET_FILE:edge_supervisor>"
+              --daemon "$<TARGET_FILE:edge_daemon>")
+    set_tests_properties(edge_supervisor_integration PROPERTIES TIMEOUT 30)
     if(EDGESENTINEL_TSAN_TEST_LAUNCHER)
       string(JOIN " " EDGESENTINEL_TSAN_DAEMON_LAUNCHER
         ${EDGESENTINEL_TSAN_TEST_LAUNCHER})
-      set_tests_properties(edge_network_integration PROPERTIES
+      set_tests_properties(edge_network_integration edge_concurrency_integration
+        edge_supervisor_integration PROPERTIES
         ENVIRONMENT "EDGESENTINEL_DAEMON_LAUNCHER=${EDGESENTINEL_TSAN_DAEMON_LAUNCHER}")
     endif()
   endif()

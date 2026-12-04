@@ -1,0 +1,3 @@
+rep 1: 361.3/s p50=44069us p95=47863us p99=48942us errors=0
+rep 2: 361.4/s p50=44062us p95=47763us p99=48874us errors=0
+rep 3: 359.0/s p50=44083us p95=48106us p99=49793us errors=0
