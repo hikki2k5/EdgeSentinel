@@ -1,0 +1,9 @@
+[1/9] Generating EdgeSentinelHmi/Main.qml
+[2/9] cd /mnt/d/c++/EdgeSentinel && /usr/lib/qt6/bin/qmllint --bare -I /mnt/d/c++/EdgeSentinel/build/hmi -I /usr/lib/x86_64-linux-gnu/qt6/qml --resource /mnt/d/c++/EdgeSentinel/build/hmi/.rcc/qmake_EdgeSentinelHmi.qrc --resource /mnt/d/c++/EdgeSentinel/build/hmi/.rcc/edge_hmi_raw_qml_0.qrc /mnt/d/c++/EdgeSentinel/apps/hmi/Main.qml
+[3/9] Running qmlimportscanner for edge_hmi
+[4/9] Running rcc for resource edge_hmi_raw_qml_0
+[5/9] Generating .rcc/qmlcache/edge_hmi_apps/hmi/Main_qml.cpp
+[6/9] Building CXX object CMakeFiles/edge_hmi.dir/build/hmi/.rcc/qrc_edge_hmi_raw_qml_0.cpp.o
+[7/9] Building CXX object CMakeFiles/edge_hmi.dir/build/hmi/.rcc/qmlcache/edge_hmi_apps/hmi/Main_qml.cpp.o
+[8/9] Building CXX object CMakeFiles/edge_hmi.dir/apps/hmi/main.cpp.o
+[9/9] Linking CXX executable edge_hmi

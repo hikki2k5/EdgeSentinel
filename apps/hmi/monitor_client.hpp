@@ -19,6 +19,7 @@ class MonitorClient final : public QObject {
 
   public:
     MonitorClient(QString host, quint16 port, QObject* parent = nullptr);
+    ~MonitorClient() override;
 
     [[nodiscard]] bool connected() const;
     [[nodiscard]] bool stale() const { return stale_; }

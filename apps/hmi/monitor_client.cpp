@@ -1,5 +1,6 @@
 #include "monitor_client.hpp"
 
+#include <QDebug>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QtEndian>
@@ -16,10 +17,18 @@ MonitorClient::MonitorClient(QString host, quint16 port, QObject* parent)
         reconnect_ms_ = 250;
         last_update_.restart();
         sendStatus();
+        qInfo() << "HMI connected to" << host_ << port_;
         emit stateChanged();
     });
     connect(&socket_, &QTcpSocket::readyRead, this, &MonitorClient::consumeInput);
     connect(&socket_, &QTcpSocket::disconnected, this, &MonitorClient::markDisconnected);
+    connect(&socket_, &QTcpSocket::errorOccurred, this, [this](QAbstractSocket::SocketError) {
+        if (socket_.state() == QAbstractSocket::UnconnectedState && !reconnect_timer_.isActive()) {
+            qInfo() << "HMI connection failed; reconnect in" << reconnect_ms_ << "ms";
+            reconnect_timer_.start(reconnect_ms_);
+            reconnect_ms_ = std::min(reconnect_ms_ * 2, 5000);
+        }
+    });
     connect(&poll_timer_, &QTimer::timeout, this, &MonitorClient::sendStatus);
     connect(&stale_timer_, &QTimer::timeout, this, [this] {
         if (connected() && last_update_.isValid() && last_update_.elapsed() >= 2000 && !stale_) {
@@ -32,6 +41,11 @@ MonitorClient::MonitorClient(QString host, quint16 port, QObject* parent)
     poll_timer_.start();
     stale_timer_.start();
     connectSocket();
+}
+
+MonitorClient::~MonitorClient() {
+    socket_.disconnect(this);
+    socket_.abort();
 }
 
 bool MonitorClient::connected() const { return socket_.state() == QAbstractSocket::ConnectedState; }
@@ -86,7 +100,11 @@ void MonitorClient::applyPayload(const QByteArray& payload) {
     }
     const QJsonObject object = document.object();
     stale_ = false;
-    equipment_ = object.value("equipment").toString("UNKNOWN");
+    const QString equipment = object.value("equipment").toString("UNKNOWN");
+    if (equipment != equipment_) {
+        qInfo() << "HMI equipment state" << equipment;
+    }
+    equipment_ = equipment;
     rms_ = object.value("rms").toDouble();
     peak_ = object.value("peak").toDouble();
     queue_depth_ = object.value("queue_depth").toInt();
@@ -101,6 +119,7 @@ void MonitorClient::markDisconnected() {
     expected_ = 0U;
     stale_ = true;
     equipment_ = "UNKNOWN";
+    qInfo() << "HMI disconnected; reconnect in" << reconnect_ms_ << "ms";
     emit stateChanged();
     reconnect_timer_.start(reconnect_ms_);
     reconnect_ms_ = std::min(reconnect_ms_ * 2, 5000);

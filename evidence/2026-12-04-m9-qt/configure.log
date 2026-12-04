@@ -1,0 +1,18 @@
+-- Using the multi-header code from /mnt/d/c++/EdgeSentinel/build/hmi/_deps/nlohmann_json-src/include/
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE  
+-- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so   
+-- Found WrapOpenGL: TRUE  
+-- Could NOT find XKB (missing: XKB_LIBRARY XKB_INCLUDE_DIR) (Required is at least version "0.5.0")
+-- Found WrapVulkanHeaders: /usr/include  
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: /usr/bin/python3 (found suitable version "3.12.3", minimum required is "3.11") found components: Interpreter 
+-- Configuring done (33.3s)
+-- Generating done (1.8s)
+-- Build files have been written to: /mnt/d/c++/EdgeSentinel/build/hmi

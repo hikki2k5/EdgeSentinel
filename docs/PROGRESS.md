@@ -11,7 +11,7 @@
 | M6 | P2-02 | DEFERRED | ADR-0001 | Not in approved scope |
 | M7 | P2-03 | DEFERRED | ADR-0001 | Not in approved scope |
 | M8 | P2-04 revised | PASS | `evidence/2026-12-04-m8/`, M10 recheck | QEMU only; no hardware claim |
-| M9 | P2-05, P2-06 revised | PARTIAL/BLOCKED | `evidence/2026-12-04-m9/` | SIL/state PASS; Qt compile/render blocked by missing Qt 6 dev packages |
-| M10 | P2-07 revised | COMPLETE (split decision) | `evidence/2026-12-04-m10/` | Core/ARM PASS; HMI release BLOCKED |
+| M9 | P2-05, P2-06 revised | PASS | `evidence/2026-12-04-m9-qt/` | Qt/WSLg, reconnect, watchdog, screenshots and SIL verified |
+| M10 | P2-07 revised | PASS | `evidence/2026-12-04-m10/`, M9 Qt addendum | Retained core, ARM/QEMU and HMI/SIL verified |
 
 Approved execution order: M1 → M2 → M3 → M4 → M8 → M9 → M10. See ADR-0001.

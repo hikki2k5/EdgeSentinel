@@ -1,0 +1,56 @@
+[1/54] Generating .rcc/qmlcache/edge_hmi_qmlcache_loader.cpp
+[2/54] Generating EdgeSentinelHmi/Main.qml
+[3/54] Automatic MOC and UIC for target gtest
+[4/54] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/gtest_autogen/mocs_compilation.cpp.o
+[5/54] Automatic MOC and UIC for target edge_hmi
+[6/54] Running AUTOMOC file extraction for target edge_hmi
+[7/54] Running moc --collect-json for target edge_hmi
+[8/54] Automatic QML type registration for target edge_hmi
+[9/54] Building CXX object CMakeFiles/edge_core.dir/src/net/frame_decoder.cpp.o
+[10/54] Building CXX object CMakeFiles/edge_daemon.dir/apps/daemon/main.cpp.o
+[11/54] Building CXX object CMakeFiles/edge_core.dir/src/core/config.cpp.o
+[12/54] Building CXX object CMakeFiles/edge_supervisor.dir/apps/supervisor/main.cpp.o
+[13/54] Building CXX object CMakeFiles/edge_core.dir/src/core/work_scheduler.cpp.o
+[14/54] Building CXX object CMakeFiles/edge_core.dir/src/net/reactor.cpp.o
+[15/54] Building CXX object CMakeFiles/edge_core.dir/src/core/protocol.cpp.o
+[16/54] Linking CXX static library libedge_core.a
+[17/54] Linking CXX executable edge_supervisor
+[18/54] Running qmlimportscanner for edge_hmi
+qmldir file not found at "/usr/lib/x86_64-linux-gnu/qt6/qml/QtQml"
+qmldir file not found at "/usr/lib/x86_64-linux-gnu/qt6/qml/QtQml"
+[19/54] Running rcc for resource qmake_EdgeSentinelHmi
+[20/54] Running rcc for resource edge_hmi_raw_qml_0
+[21/54] Linking CXX executable edge_daemon
+[22/54] Generating .rcc/qmlcache/edge_hmi_apps/hmi/Main_qml.cpp
+[23/54] Building CXX object CMakeFiles/edge_hmi.dir/build/hmi/.rcc/qrc_qmake_EdgeSentinelHmi.cpp.o
+[24/54] Building CXX object CMakeFiles/edge_hmi.dir/build/hmi/.rcc/qrc_edge_hmi_raw_qml_0.cpp.o
+[25/54] Building CXX object CMakeFiles/edge_hmi.dir/edge_hmi_autogen/mocs_compilation.cpp.o
+[26/54] Building CXX object CMakeFiles/edge_hmi.dir/edge_hmi_qmltyperegistrations.cpp.o
+[27/54] Building CXX object CMakeFiles/edge_hmi.dir/apps/hmi/main.cpp.o
+[28/54] Building CXX object CMakeFiles/edge_hmi.dir/apps/hmi/monitor_client.cpp.o
+[29/54] Building CXX object CMakeFiles/edge_hmi.dir/build/hmi/.rcc/qmlcache/edge_hmi_apps/hmi/Main_qml.cpp.o
+[30/54] Building CXX object CMakeFiles/edge_hmi.dir/build/hmi/.rcc/qmlcache/edge_hmi_qmlcache_loader.cpp.o
+[31/54] Linking CXX executable edge_hmi
+[32/54] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[33/54] Linking CXX static library lib/libgtest.a
+[34/54] Automatic MOC and UIC for target gmock
+[35/54] Automatic MOC and UIC for target gtest_main
+[36/54] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/gmock_autogen/mocs_compilation.cpp.o
+[37/54] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/gtest_main_autogen/mocs_compilation.cpp.o
+[38/54] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[39/54] Linking CXX static library lib/libgtest_main.a
+[40/54] Automatic MOC and UIC for target edge_unit_tests
+[41/54] Building CXX object CMakeFiles/edge_unit_tests.dir/edge_unit_tests_autogen/mocs_compilation.cpp.o
+[42/54] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+[43/54] Linking CXX static library lib/libgmock.a
+[44/54] Automatic MOC and UIC for target gmock_main
+[45/54] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/gmock_main_autogen/mocs_compilation.cpp.o
+[46/54] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/unique_fd_test.cpp.o
+[47/54] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/frame_decoder_test.cpp.o
+[48/54] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/config_test.cpp.o
+[49/54] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/hmi_state_test.cpp.o
+[50/54] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
+[51/54] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/protocol_test.cpp.o
+[52/54] Linking CXX static library lib/libgmock_main.a
+[53/54] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/work_scheduler_test.cpp.o
+[54/54] Linking CXX executable edge_unit_tests

@@ -1,0 +1,9 @@
+qml6-module-qtqml:amd64	6.4.2+dfsg-4build3
+qml6-module-qtqml-workerscript:amd64	6.4.2+dfsg-4build3
+qml6-module-qtquick:amd64	6.4.2+dfsg-4build3
+qml6-module-qtquick-controls:amd64	6.4.2+dfsg-4build3
+qml6-module-qtquick-layouts:amd64	6.4.2+dfsg-4build3
+qml6-module-qtquick-templates:amd64	6.4.2+dfsg-4build3
+qml6-module-qtquick-window:amd64	6.4.2+dfsg-4build3
+qt6-base-dev:amd64	6.4.2+dfsg-21.1build5
+qt6-declarative-dev:amd64	6.4.2+dfsg-4build3

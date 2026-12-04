@@ -3,6 +3,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 ApplicationWindow {
+    id: root
+    required property var monitor
     visible: true
     width: 720
     height: 420
@@ -15,12 +17,12 @@ ApplicationWindow {
         spacing: 18
 
         Label {
-            text: monitor.connected ? (monitor.stale ? "CONNECTED · STALE" : "CONNECTED") : "DISCONNECTED"
-            color: monitor.connected && !monitor.stale ? "#66d9a6" : "#ffb454"
+            text: root.monitor.connected ? (root.monitor.stale ? "CONNECTED · STALE" : "CONNECTED") : "DISCONNECTED"
+            color: root.monitor.connected && !root.monitor.stale ? "#66d9a6" : "#ffb454"
             font.pixelSize: 18
         }
         Label {
-            text: monitor.stale ? "UNKNOWN" : monitor.equipment
+            text: root.monitor.stale ? "UNKNOWN" : root.monitor.equipment
             color: text === "NORMAL" ? "#66d9a6" : text === "WARNING" ? "#ff6b6b" : "#aab7c4"
             font.pixelSize: 54
             font.bold: true
@@ -30,13 +32,13 @@ ApplicationWindow {
             columnSpacing: 32
             rowSpacing: 12
             Label { text: "RMS"; color: "#8fa5b8" }
-            Label { text: monitor.rms.toFixed(4); color: "white" }
+            Label { text: root.monitor.rms.toFixed(4); color: "white" }
             Label { text: "Peak"; color: "#8fa5b8" }
-            Label { text: monitor.peak.toFixed(4); color: "white" }
+            Label { text: root.monitor.peak.toFixed(4); color: "white" }
             Label { text: "Queue"; color: "#8fa5b8" }
-            Label { text: monitor.queueDepth + " / " + monitor.queueCapacity; color: "white" }
+            Label { text: root.monitor.queueDepth + " / " + root.monitor.queueCapacity; color: "white" }
             Label { text: "Average latency"; color: "#8fa5b8" }
-            Label { text: monitor.latencyUs + " µs"; color: "white" }
+            Label { text: root.monitor.latencyUs + " µs"; color: "white" }
         }
         Item { Layout.fillHeight: true }
         Label { text: "Read-only simulated equipment telemetry"; color: "#718596" }

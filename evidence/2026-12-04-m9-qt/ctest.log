@@ -1,0 +1,76 @@
+Internal ctest changing into directory: /mnt/d/c++/EdgeSentinel/build/hmi
+Test project /mnt/d/c++/EdgeSentinel/build/hmi
+      Start  1: ConfigTest.UsesDocumentedDefaults
+ 1/35 Test  #1: ConfigTest.UsesDocumentedDefaults ...........................................   Passed    0.02 sec
+      Start  2: ConfigTest.LoadsDeterministicFixture
+ 2/35 Test  #2: ConfigTest.LoadsDeterministicFixture ........................................   Passed    0.03 sec
+      Start  3: ConfigTest.RejectsUnknownKey
+ 3/35 Test  #3: ConfigTest.RejectsUnknownKey ................................................   Passed    0.02 sec
+      Start  4: ConfigTest.RejectsDuplicateKey
+ 4/35 Test  #4: ConfigTest.RejectsDuplicateKey ..............................................   Passed    0.02 sec
+      Start  5: ConfigTest.RejectsMalformedLine
+ 5/35 Test  #5: ConfigTest.RejectsMalformedLine .............................................   Passed    0.02 sec
+      Start  6: ConfigTest.RejectsOutOfRangeValues
+ 6/35 Test  #6: ConfigTest.RejectsOutOfRangeValues ..........................................   Passed    0.02 sec
+      Start  7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold
+ 7/35 Test  #7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold ..........................   Passed    0.02 sec
+      Start  8: ConfigTest.RejectsNonLoopbackBootstrapBind
+ 8/35 Test  #8: ConfigTest.RejectsNonLoopbackBootstrapBind ..................................   Passed    0.03 sec
+      Start  9: ConfigTest.RejectsOversizedInput
+ 9/35 Test  #9: ConfigTest.RejectsOversizedInput ............................................   Passed    0.02 sec
+      Start 10: ConfigTest.RejectsMissingFile
+10/35 Test #10: ConfigTest.RejectsMissingFile ...............................................   Passed    0.02 sec
+      Start 11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody
+11/35 Test #11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody .............................   Passed    0.02 sec
+      Start 12: FrameDecoderTest.ExtractsCoalescedFrames
+12/35 Test #12: FrameDecoderTest.ExtractsCoalescedFrames ....................................   Passed    0.02 sec
+      Start 13: FrameDecoderTest.RejectsZeroAndOversizedLengths
+13/35 Test #13: FrameDecoderTest.RejectsZeroAndOversizedLengths .............................   Passed    0.02 sec
+      Start 14: FrameDecoderTest.EnforcesInputBufferBound
+14/35 Test #14: FrameDecoderTest.EnforcesInputBufferBound ...................................   Passed    0.02 sec
+      Start 15: HmiStateTest.DisconnectAndStalenessNeverLookHealthy
+15/35 Test #15: HmiStateTest.DisconnectAndStalenessNeverLookHealthy .........................   Passed    0.02 sec
+      Start 16: HmiStateTest.HistoriesAndEventsRemainBounded
+16/35 Test #16: HmiStateTest.HistoriesAndEventsRemainBounded ................................   Passed    0.02 sec
+      Start 17: ProtocolTest.ParsesAndEvaluatesNormalTelemetry
+17/35 Test #17: ProtocolTest.ParsesAndEvaluatesNormalTelemetry ..............................   Passed    0.02 sec
+      Start 18: ProtocolTest.WarningThresholdIsInclusive
+18/35 Test #18: ProtocolTest.WarningThresholdIsInclusive ....................................   Passed    0.03 sec
+      Start 19: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples
+19/35 Test #19: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples ........................   Passed    0.03 sec
+      Start 20: ProtocolTest.ParsesStrictStatusRequest
+20/35 Test #20: ProtocolTest.ParsesStrictStatusRequest ......................................   Passed    0.02 sec
+      Start 21: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples
+21/35 Test #21: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples ..........................   Passed    0.02 sec
+      Start 22: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson
+22/35 Test #22: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson .......................   Passed    0.02 sec
+      Start 23: ProtocolTest.FailureResponseNeverLooksHealthy
+23/35 Test #23: ProtocolTest.FailureResponseNeverLooksHealthy ...............................   Passed    0.02 sec
+      Start 24: ProtocolTest.FramesSerializedPayload
+24/35 Test #24: ProtocolTest.FramesSerializedPayload ........................................   Passed    0.02 sec
+      Start 25: BoundedPriorityQueueTest.EnforcesCapacityAndClosure
+25/35 Test #25: BoundedPriorityQueueTest.EnforcesCapacityAndClosure .........................   Passed    0.02 sec
+      Start 26: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation
+26/35 Test #26: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation .........   Passed    0.02 sec
+      Start 27: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend
+27/35 Test #27: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend ...   Passed    0.02 sec
+      Start 28: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission
+28/35 Test #28: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission .....   Passed    0.02 sec
+      Start 29: UniqueFdTest.OwnsAndClosesDescriptor
+29/35 Test #29: UniqueFdTest.OwnsAndClosesDescriptor ........................................   Passed    0.02 sec
+      Start 30: UniqueFdTest.MoveTransfersSingleOwnership
+30/35 Test #30: UniqueFdTest.MoveTransfersSingleOwnership ...................................   Passed    0.02 sec
+      Start 31: UniqueFdTest.ReleaseRelinquishesOwnership
+31/35 Test #31: UniqueFdTest.ReleaseRelinquishesOwnership ...................................   Passed    0.02 sec
+      Start 32: edge_network_integration
+32/35 Test #32: edge_network_integration ....................................................   Passed    0.67 sec
+      Start 33: edge_concurrency_integration
+33/35 Test #33: edge_concurrency_integration ................................................   Passed    1.11 sec
+      Start 34: edge_supervisor_integration
+34/35 Test #34: edge_supervisor_integration .................................................   Passed    0.95 sec
+      Start 35: edge_sil_integration
+35/35 Test #35: edge_sil_integration ........................................................   Passed    2.77 sec
+
+100% tests passed, 0 tests failed out of 35
+
+Total Test time (real) =   7.29 sec

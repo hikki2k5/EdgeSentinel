@@ -14,10 +14,10 @@ It never controls equipment and makes no safety, hard-real-time, HIL, or physica
 - Valgrind: 31 unit tests, zero errors and zero bytes in use at exit.
 - AArch64 cross-build plus QEMU networking, concurrency, and recovery scenarios.
 - Seeded software simulation: 4/4 retained scenarios.
+- Qt 6.4 HMI: compiled, QML-linted, rendered through WSLg, and verified for live
+  NORMAL/WARNING/UNKNOWN, metrics, reconnect, and watchdog recovery.
 
-Qt 6 development packages are absent in the verified WSL2 environment. Optional HMI sources and
-dependency-free state tests exist, but Qt compilation/rendering and screenshot evidence are
-BLOCKED. M5–M7 DSP, ONNX/AI, and SIMD remain deferred.
+M5–M7 DSP, ONNX/AI, and SIMD remain deferred.
 
 ## Build and run
 
@@ -42,6 +42,8 @@ ARM64 and optional HMI:
 ```bash
 cmake --preset arm64 && cmake --build --preset arm64
 cmake -S . -B build/hmi -G Ninja -DEDGESENTINEL_BUILD_HMI=ON
+cmake --build build/hmi
+QT_QPA_PLATFORM=xcb ./build/hmi/edge_hmi 127.0.0.1 9000
 ```
 
 The protocol is 4-byte big-endian length plus UTF-8 JSON on loopback. Telemetry contains exactly

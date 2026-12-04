@@ -1,0 +1,5 @@
+[1/10] Automatic MOC and UIC for target edge_hmi
+[2/9] Running AUTOMOC file extraction for target edge_hmi
+[3/9] Running moc --collect-json for target edge_hmi
+[4/5] Building CXX object CMakeFiles/edge_hmi.dir/apps/hmi/monitor_client.cpp.o
+[5/5] Linking CXX executable edge_hmi

@@ -13,8 +13,8 @@
   instrumentation remains active. Native Linux does not use this launcher.
 - Revised M8 validates AArch64 cross-build and QEMU user-mode behavior only. There is no physical
   ARM device, HIL, power, driver, or representative ARM performance evidence.
-- Qt 6 development packages and `Qt6Config.cmake` were absent in WSL2. The optional HMI source was
-  not compiled or rendered; headless smoke, GUI responsiveness, and screenshot remain BLOCKED.
+- The verified WSLg environment uses Qt's `xcb` platform because the optional Qt Wayland platform
+  plugin was not installed. This does not affect the tested XWayland rendering path.
 - The release benchmark is a WSL2 loopback workload. It is not a production capacity guarantee.
 - The GitHub Actions workflow is defined, but no external hosted CI run was observed in this
   uncommitted initial repository. Equivalent Linux build and sanitizer commands passed in WSL2.

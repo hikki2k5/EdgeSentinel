@@ -1,0 +1,9 @@
+{"event":"child_started","pid":16814}
+edge_daemon ready: bind=127.0.0.1 port=9000
+{"event":"heartbeat_timeout","pid":16814}
+{"event":"child_killed","pid":16814,"detail":"shutdown_timeout"}
+{"event":"child_failed","pid":-1}
+{"event":"child_started","pid":16895}
+edge_daemon ready: bind=127.0.0.1 port=9000
+{"event":"supervisor_stopping","pid":16895}
+{"event":"child_stopped","pid":16895}
