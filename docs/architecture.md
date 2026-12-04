@@ -9,7 +9,7 @@ flowchart LR
   R --> V[protocol validation]
   V --> Q[bounded priority queue]
   Q --> W[fixed worker pool]
-  W --> B[threshold backend]
+  W --> B[threshold backend + C11 FIR/FFT]
   B --> C[bounded completion queue]
   C -->|eventfd| R
   R --> S[bounded health snapshot]
@@ -32,7 +32,7 @@ independent process. The HMI is read-only and never participates in processing.
 - Invalid, expired, unavailable, and degraded work is UNKNOWN, never silently NORMAL.
 - Deferred DSP/AI/SIMD components are absent from the retained architecture.
 
-Detailed milestone acceptance and protocol semantics are in `PROJECT_HARNESS.md`.
+Build, test, sanitizer, benchmark, and runtime results are retained under `evidence/`.
 
 ## Component ownership
 

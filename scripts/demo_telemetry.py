@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import socket
 import struct
 import sys
@@ -44,7 +45,10 @@ def main() -> int:
                 "device_id": "pump-demo",
                 "sequence": sequence,
                 "sample_rate_hz": 1024,
-                "samples": [sample] * 256,
+                "samples": [
+                    sample * math.sin(2.0 * math.pi * 32.0 * index / 1024.0)
+                    for index in range(256)
+                ],
                 "priority": "normal",
             })
         except OSError as error:

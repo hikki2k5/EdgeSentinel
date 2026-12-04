@@ -282,10 +282,14 @@ class Reactor::Impl final {
                 equipment_ = completion.result->decision;
                 latest_rms_ = completion.result->rms;
                 latest_peak_ = completion.result->peak;
+                latest_waveform_ = completion.result->waveform;
+                latest_spectrum_ = completion.result->spectrum;
             } else {
                 equipment_ = "UNKNOWN";
                 latest_rms_.reset();
                 latest_peak_.reset();
+                latest_waveform_.fill(0.0);
+                latest_spectrum_.fill(0.0);
             }
             if (!queue_response(iterator->second, std::move(response), completion.request_id)) {
                 close_connection(iterator->first);
@@ -442,7 +446,9 @@ class Reactor::Impl final {
                                       completed_ == 0U ? 0U : total_latency_us_ / completed_,
                                       equipment_,
                                       latest_rms_,
-                                      latest_peak_};
+                                      latest_peak_,
+                                      latest_waveform_,
+                                      latest_spectrum_};
         const std::string response = make_status_response(parsed.request_id, snapshot);
         if (!queue_response(connection, response, parsed.request_id)) {
             connection.outstanding_ids.erase(parsed.request_id);
@@ -522,6 +528,8 @@ class Reactor::Impl final {
     std::string equipment_{"UNKNOWN"};
     std::optional<double> latest_rms_;
     std::optional<double> latest_peak_;
+    std::array<double, dsp_display_points> latest_waveform_{};
+    std::array<double, dsp_display_points> latest_spectrum_{};
     std::unordered_map<int, Connection> connections_;
 };
 

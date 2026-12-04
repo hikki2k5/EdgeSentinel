@@ -211,7 +211,7 @@ def write_config(path: Path, port: int) -> None:
                 "worker_threads=4",
                 "max_frame_bytes=65536",
                 "max_input_bytes=131072",
-                "max_output_bytes=4096",
+                "max_output_bytes=32768",
                 "max_pending_jobs=256",
                 "max_outstanding_per_client=8",
                 "request_deadline_ms=100",

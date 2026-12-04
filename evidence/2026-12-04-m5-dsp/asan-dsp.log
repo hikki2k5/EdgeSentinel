@@ -1,0 +1,16 @@
+Internal ctest changing into directory: /mnt/d/c++/EdgeSentinel/build/asan
+Test project /mnt/d/c++/EdgeSentinel/build/asan
+    Start 11: DspTest.ImpulseFftIsFlatAndIfftRoundTrips
+1/5 Test #11: DspTest.ImpulseFftIsFlatAndIfftRoundTrips ..............   Passed    0.18 sec
+    Start 12: DspTest.SampledSineHasExpectedFrequencyBin
+2/5 Test #12: DspTest.SampledSineHasExpectedFrequencyBin .............   Passed    0.20 sec
+    Start 13: DspTest.FirUsesZeroInitialConditions
+3/5 Test #13: DspTest.FirUsesZeroInitialConditions ...................   Passed    0.17 sec
+    Start 14: DspTest.SnrIsDeterministicAndExactMatchIsInfinite
+4/5 Test #14: DspTest.SnrIsDeterministicAndExactMatchIsInfinite ......   Passed    0.19 sec
+    Start 15: DspTest.RejectsInvalidSizesAliasingAndNonfiniteInput
+5/5 Test #15: DspTest.RejectsInvalidSizesAliasingAndNonfiniteInput ...   Passed    0.19 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   1.10 sec

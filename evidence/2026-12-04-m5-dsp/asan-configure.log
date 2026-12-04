@@ -1,0 +1,12 @@
+Preset CMake variables:
+
+  BUILD_TESTING="ON"
+  CMAKE_BUILD_TYPE="Debug"
+  CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+  EDGESENTINEL_SANITIZER="address"
+  EDGESENTINEL_WARNINGS_AS_ERRORS="ON"
+
+-- Using the multi-header code from /mnt/d/c++/EdgeSentinel/build/asan/_deps/nlohmann_json-src/include/
+-- Configuring done (3.5s)
+-- Generating done (0.7s)
+-- Build files have been written to: /mnt/d/c++/EdgeSentinel/build/asan

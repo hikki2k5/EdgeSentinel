@@ -1,0 +1,5 @@
+-- Using the multi-header code from /mnt/d/c++/EdgeSentinel/build/hmi/_deps/nlohmann_json-src/include/
+-- Could NOT find XKB (missing: XKB_LIBRARY XKB_INCLUDE_DIR) (Required is at least version "0.5.0")
+-- Configuring done (9.1s)
+-- Generating done (1.1s)
+-- Build files have been written to: /mnt/d/c++/EdgeSentinel/build/hmi

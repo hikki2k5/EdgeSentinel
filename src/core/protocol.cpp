@@ -144,7 +144,11 @@ ThresholdResult evaluate_threshold(const TelemetryRequest& request, double warni
     }
     const double rms =
         peak * std::sqrt(normalized_sum_squares / static_cast<double>(request.samples.size()));
-    return ThresholdResult{rms, peak, peak >= warning_peak ? "WARNING" : "NORMAL"};
+    ThresholdResult result;
+    result.rms = rms;
+    result.peak = peak;
+    result.decision = peak >= warning_peak ? "WARNING" : "NORMAL";
+    return result;
 }
 
 std::string make_result_response(const TelemetryRequest& request, const ThresholdResult& result) {
@@ -182,7 +186,9 @@ std::string make_status_response(std::string_view request_id, const StatusSnapsh
                   {"average_latency_us", snapshot.average_latency_us},
                   {"equipment", snapshot.equipment},
                   {"rms", nullptr},
-                  {"peak", nullptr}};
+                  {"peak", nullptr},
+                  {"waveform", snapshot.waveform},
+                  {"spectrum", snapshot.spectrum}};
     if (snapshot.rms.has_value()) {
         response["rms"] = *snapshot.rms;
     }

@@ -1,0 +1,85 @@
+Test project /mnt/d/c++/EdgeSentinel/build/dev
+      Start  1: ConfigTest.UsesDocumentedDefaults
+ 1/40 Test  #1: ConfigTest.UsesDocumentedDefaults ...........................................   Passed    0.02 sec
+      Start  2: ConfigTest.LoadsDeterministicFixture
+ 2/40 Test  #2: ConfigTest.LoadsDeterministicFixture ........................................   Passed    0.03 sec
+      Start  3: ConfigTest.RejectsUnknownKey
+ 3/40 Test  #3: ConfigTest.RejectsUnknownKey ................................................   Passed    0.03 sec
+      Start  4: ConfigTest.RejectsDuplicateKey
+ 4/40 Test  #4: ConfigTest.RejectsDuplicateKey ..............................................   Passed    0.03 sec
+      Start  5: ConfigTest.RejectsMalformedLine
+ 5/40 Test  #5: ConfigTest.RejectsMalformedLine .............................................   Passed    0.02 sec
+      Start  6: ConfigTest.RejectsOutOfRangeValues
+ 6/40 Test  #6: ConfigTest.RejectsOutOfRangeValues ..........................................   Passed    0.02 sec
+      Start  7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold
+ 7/40 Test  #7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold ..........................   Passed    0.02 sec
+      Start  8: ConfigTest.RejectsNonLoopbackBootstrapBind
+ 8/40 Test  #8: ConfigTest.RejectsNonLoopbackBootstrapBind ..................................   Passed    0.02 sec
+      Start  9: ConfigTest.RejectsOversizedInput
+ 9/40 Test  #9: ConfigTest.RejectsOversizedInput ............................................   Passed    0.02 sec
+      Start 10: ConfigTest.RejectsMissingFile
+10/40 Test #10: ConfigTest.RejectsMissingFile ...............................................   Passed    0.02 sec
+      Start 11: DspTest.ImpulseFftIsFlatAndIfftRoundTrips
+11/40 Test #11: DspTest.ImpulseFftIsFlatAndIfftRoundTrips ...................................   Passed    0.02 sec
+      Start 12: DspTest.SampledSineHasExpectedFrequencyBin
+12/40 Test #12: DspTest.SampledSineHasExpectedFrequencyBin ..................................   Passed    0.02 sec
+      Start 13: DspTest.FirUsesZeroInitialConditions
+13/40 Test #13: DspTest.FirUsesZeroInitialConditions ........................................   Passed    0.02 sec
+      Start 14: DspTest.SnrIsDeterministicAndExactMatchIsInfinite
+14/40 Test #14: DspTest.SnrIsDeterministicAndExactMatchIsInfinite ...........................   Passed    0.02 sec
+      Start 15: DspTest.RejectsInvalidSizesAliasingAndNonfiniteInput
+15/40 Test #15: DspTest.RejectsInvalidSizesAliasingAndNonfiniteInput ........................   Passed    0.02 sec
+      Start 16: FrameDecoderTest.AcceptsFragmentedHeaderAndBody
+16/40 Test #16: FrameDecoderTest.AcceptsFragmentedHeaderAndBody .............................   Passed    0.02 sec
+      Start 17: FrameDecoderTest.ExtractsCoalescedFrames
+17/40 Test #17: FrameDecoderTest.ExtractsCoalescedFrames ....................................   Passed    0.02 sec
+      Start 18: FrameDecoderTest.RejectsZeroAndOversizedLengths
+18/40 Test #18: FrameDecoderTest.RejectsZeroAndOversizedLengths .............................   Passed    0.02 sec
+      Start 19: FrameDecoderTest.EnforcesInputBufferBound
+19/40 Test #19: FrameDecoderTest.EnforcesInputBufferBound ...................................   Passed    0.02 sec
+      Start 20: HmiStateTest.DisconnectAndStalenessNeverLookHealthy
+20/40 Test #20: HmiStateTest.DisconnectAndStalenessNeverLookHealthy .........................   Passed    0.02 sec
+      Start 21: HmiStateTest.HistoriesAndEventsRemainBounded
+21/40 Test #21: HmiStateTest.HistoriesAndEventsRemainBounded ................................   Passed    0.02 sec
+      Start 22: ProtocolTest.ParsesAndEvaluatesNormalTelemetry
+22/40 Test #22: ProtocolTest.ParsesAndEvaluatesNormalTelemetry ..............................   Passed    0.03 sec
+      Start 23: ProtocolTest.WarningThresholdIsInclusive
+23/40 Test #23: ProtocolTest.WarningThresholdIsInclusive ....................................   Passed    0.02 sec
+      Start 24: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples
+24/40 Test #24: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples ........................   Passed    0.02 sec
+      Start 25: ProtocolTest.ParsesStrictStatusRequest
+25/40 Test #25: ProtocolTest.ParsesStrictStatusRequest ......................................   Passed    0.02 sec
+      Start 26: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples
+26/40 Test #26: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples ..........................   Passed    0.02 sec
+      Start 27: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson
+27/40 Test #27: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson .......................   Passed    0.03 sec
+      Start 28: ProtocolTest.FailureResponseNeverLooksHealthy
+28/40 Test #28: ProtocolTest.FailureResponseNeverLooksHealthy ...............................   Passed    0.02 sec
+      Start 29: ProtocolTest.FramesSerializedPayload
+29/40 Test #29: ProtocolTest.FramesSerializedPayload ........................................   Passed    0.02 sec
+      Start 30: BoundedPriorityQueueTest.EnforcesCapacityAndClosure
+30/40 Test #30: BoundedPriorityQueueTest.EnforcesCapacityAndClosure .........................   Passed    0.02 sec
+      Start 31: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation
+31/40 Test #31: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation .........   Passed    0.02 sec
+      Start 32: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend
+32/40 Test #32: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend ...   Passed    0.03 sec
+      Start 33: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission
+33/40 Test #33: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission .....   Passed    0.02 sec
+      Start 34: UniqueFdTest.OwnsAndClosesDescriptor
+34/40 Test #34: UniqueFdTest.OwnsAndClosesDescriptor ........................................   Passed    0.02 sec
+      Start 35: UniqueFdTest.MoveTransfersSingleOwnership
+35/40 Test #35: UniqueFdTest.MoveTransfersSingleOwnership ...................................   Passed    0.02 sec
+      Start 36: UniqueFdTest.ReleaseRelinquishesOwnership
+36/40 Test #36: UniqueFdTest.ReleaseRelinquishesOwnership ...................................   Passed    0.02 sec
+      Start 37: edge_network_integration
+37/40 Test #37: edge_network_integration ....................................................   Passed    0.58 sec
+      Start 38: edge_concurrency_integration
+38/40 Test #38: edge_concurrency_integration ................................................   Passed    1.09 sec
+      Start 39: edge_supervisor_integration
+39/40 Test #39: edge_supervisor_integration .................................................   Passed    0.92 sec
+      Start 40: edge_sil_integration
+40/40 Test #40: edge_sil_integration ........................................................   Passed    2.67 sec
+
+100% tests passed, 0 tests failed out of 40
+
+Total Test time (real) =   6.96 sec

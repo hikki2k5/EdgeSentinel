@@ -5,6 +5,7 @@
 #include <QObject>
 #include <QTcpSocket>
 #include <QTimer>
+#include <QVariantList>
 
 class MonitorClient final : public QObject {
     Q_OBJECT
@@ -16,6 +17,8 @@ class MonitorClient final : public QObject {
     Q_PROPERTY(int queueDepth READ queueDepth NOTIFY stateChanged)
     Q_PROPERTY(int queueCapacity READ queueCapacity NOTIFY stateChanged)
     Q_PROPERTY(qulonglong latencyUs READ latencyUs NOTIFY stateChanged)
+    Q_PROPERTY(QVariantList waveform READ waveform NOTIFY stateChanged)
+    Q_PROPERTY(QVariantList spectrum READ spectrum NOTIFY stateChanged)
 
   public:
     MonitorClient(QString host, quint16 port, QObject* parent = nullptr);
@@ -29,6 +32,8 @@ class MonitorClient final : public QObject {
     [[nodiscard]] int queueDepth() const { return queue_depth_; }
     [[nodiscard]] int queueCapacity() const { return queue_capacity_; }
     [[nodiscard]] qulonglong latencyUs() const { return latency_us_; }
+    [[nodiscard]] QVariantList waveform() const { return waveform_; }
+    [[nodiscard]] QVariantList spectrum() const { return spectrum_; }
 
   signals:
     void stateChanged();
@@ -58,4 +63,6 @@ class MonitorClient final : public QObject {
     int queue_depth_{};
     int queue_capacity_{};
     qulonglong latency_us_{};
+    QVariantList waveform_;
+    QVariantList spectrum_;
 };

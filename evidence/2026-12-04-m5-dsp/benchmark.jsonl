@@ -1,0 +1,3 @@
+{"samples":256,"iterations":20000,"fft_mean_us":3.3491,"fir_mean_us":1.17162,"checksum":127.212}
+{"samples":256,"iterations":20000,"fft_mean_us":3.42803,"fir_mean_us":1.07292,"checksum":127.212}
+{"samples":256,"iterations":20000,"fft_mean_us":3.18016,"fir_mean_us":1.06038,"checksum":127.212}

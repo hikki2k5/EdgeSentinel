@@ -1,0 +1,4 @@
+{"event":"child_started","pid":18738}
+edge_daemon ready: bind=127.0.0.1 port=9000
+{"event":"supervisor_stopping","pid":18738}
+{"event":"child_stopped","pid":18738}

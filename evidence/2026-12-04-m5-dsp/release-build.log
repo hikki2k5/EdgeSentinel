@@ -1,0 +1,4 @@
+[1/4] Building C object CMakeFiles/edge_dsp.dir/src/dsp/edge_dsp.c.o
+[2/4] Linking C static library libedge_dsp.a
+[3/4] Building CXX object CMakeFiles/edge_dsp_benchmark.dir/benchmarks/dsp_benchmark.cpp.o
+[4/4] Linking CXX executable edge_dsp_benchmark

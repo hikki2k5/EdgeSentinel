@@ -1,0 +1,8 @@
+[1/8] Building C object CMakeFiles/edge_dsp.dir/src/dsp/edge_dsp.c.o
+[2/8] Linking C static library libedge_dsp.a
+[3/8] Building CXX object CMakeFiles/edge_core.dir/src/core/work_scheduler.cpp.o
+[4/8] Building CXX object CMakeFiles/edge_core.dir/src/net/reactor.cpp.o
+[5/8] Building CXX object CMakeFiles/edge_core.dir/src/core/protocol.cpp.o
+[6/8] Linking CXX static library libedge_core.a
+[7/8] Linking CXX executable edge_supervisor
+[8/8] Linking CXX executable edge_daemon

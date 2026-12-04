@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -8,6 +9,8 @@
 #include <variant>
 
 namespace edgesentinel {
+
+inline constexpr std::size_t dsp_display_points = 64U;
 
 enum class RequestPriority { normal, high };
 
@@ -35,6 +38,8 @@ struct ThresholdResult final {
     double rms{};
     double peak{};
     std::string decision;
+    std::array<double, dsp_display_points> waveform{};
+    std::array<double, dsp_display_points> spectrum{};
 };
 
 struct StatusSnapshot final {
@@ -55,6 +60,8 @@ struct StatusSnapshot final {
     std::string equipment{"UNKNOWN"};
     std::optional<double> rms;
     std::optional<double> peak;
+    std::array<double, dsp_display_points> waveform{};
+    std::array<double, dsp_display_points> spectrum{};
 };
 
 [[nodiscard]] ParseResult parse_request(std::string_view payload);

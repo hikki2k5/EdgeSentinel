@@ -1,0 +1,15 @@
+[1/15] Building C object CMakeFiles/edge_dsp.dir/src/dsp/edge_dsp.c.o
+[2/15] Linking C static library libedge_dsp.a
+[3/15] Building CXX object CMakeFiles/edge_dsp_benchmark.dir/benchmarks/dsp_benchmark.cpp.o
+[4/15] Linking CXX executable edge_dsp_benchmark
+[5/15] Building CXX object CMakeFiles/edge_core.dir/src/core/work_scheduler.cpp.o
+[6/15] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/frame_decoder_test.cpp.o
+[7/15] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/dsp_test.cpp.o
+[8/15] Building CXX object CMakeFiles/edge_core.dir/src/net/reactor.cpp.o
+[9/15] Building CXX object CMakeFiles/edge_core.dir/src/core/protocol.cpp.o
+[10/15] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/work_scheduler_test.cpp.o
+[11/15] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/protocol_test.cpp.o
+[12/15] Linking CXX static library libedge_core.a
+[13/15] Linking CXX executable edge_supervisor
+[14/15] Linking CXX executable edge_daemon
+[15/15] Linking CXX executable edge_unit_tests

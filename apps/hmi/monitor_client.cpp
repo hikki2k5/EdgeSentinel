@@ -1,6 +1,7 @@
 #include "monitor_client.hpp"
 
 #include <QDebug>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QtEndian>
@@ -110,6 +111,8 @@ void MonitorClient::applyPayload(const QByteArray& payload) {
     queue_depth_ = object.value("queue_depth").toInt();
     queue_capacity_ = object.value("queue_capacity").toInt();
     latency_us_ = object.value("average_latency_us").toVariant().toULongLong();
+    waveform_ = object.value("waveform").toArray().toVariantList();
+    spectrum_ = object.value("spectrum").toArray().toVariantList();
     last_update_.restart();
     emit stateChanged();
 }
@@ -119,6 +122,8 @@ void MonitorClient::markDisconnected() {
     expected_ = 0U;
     stale_ = true;
     equipment_ = "UNKNOWN";
+    waveform_.clear();
+    spectrum_.clear();
     qInfo() << "HMI disconnected; reconnect in" << reconnect_ms_ << "ms";
     emit stateChanged();
     reconnect_timer_.start(reconnect_ms_);

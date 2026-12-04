@@ -1,10 +1,13 @@
 #include "edgesentinel/work_scheduler.hpp"
 
+#include "edge_dsp/edge_dsp.h"
+
 #include <errno.h>
 #include <sys/eventfd.h>
 #include <unistd.h>
 
 #include <array>
+#include <cmath>
 #include <stdexcept>
 #include <system_error>
 #include <utility>
@@ -18,7 +21,28 @@ ThresholdResult ThresholdBackend::evaluate(const TelemetryRequest& request) {
     if (processing_delay_.count() > 0) {
         std::this_thread::sleep_for(processing_delay_);
     }
-    return evaluate_threshold(request, warning_peak_);
+    ThresholdResult result = evaluate_threshold(request, warning_peak_);
+    constexpr std::array<double, 5> coefficients{0.2, 0.2, 0.2, 0.2, 0.2};
+    std::array<double, 256> filtered{};
+    std::array<edge_dsp_complex, 256> fft_input{};
+    std::array<edge_dsp_complex, 256> fft_output{};
+    if (edge_dsp_fir(request.samples.data(), request.samples.size(), coefficients.data(),
+                     coefficients.size(), filtered.data()) != EDGE_DSP_OK) {
+        throw std::runtime_error("FIR processing failed");
+    }
+    for (std::size_t index = 0; index < filtered.size(); ++index) {
+        fft_input[index].real = filtered[index];
+    }
+    if (edge_dsp_fft(fft_input.data(), fft_output.data(), fft_output.size()) != EDGE_DSP_OK) {
+        throw std::runtime_error("FFT processing failed");
+    }
+    for (std::size_t index = 0; index < dsp_display_points; ++index) {
+        const std::size_t waveform_index = index * filtered.size() / dsp_display_points;
+        result.waveform[index] = filtered[waveform_index];
+        result.spectrum[index] = 2.0 * std::hypot(fft_output[index].real, fft_output[index].imag) /
+                                 static_cast<double>(fft_output.size());
+    }
+    return result;
 }
 
 WorkScheduler::WorkScheduler(std::size_t workers, std::size_t queue_capacity,

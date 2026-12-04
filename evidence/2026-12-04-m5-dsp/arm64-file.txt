@@ -1,0 +1,1 @@
+build/arm64/edge_daemon: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=aa27e6932328be9b5a40fcb938b3fc3a899e9b1c, for GNU/Linux 3.7.0, not stripped

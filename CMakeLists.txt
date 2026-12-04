@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(EdgeSentinel VERSION 0.1.0 LANGUAGES CXX)
+project(EdgeSentinel VERSION 0.1.0 LANGUAGES C CXX)
 
 include(CTest)
 include(FetchContent)
@@ -39,6 +39,26 @@ elseif(MSVC)
   endif()
 endif()
 
+add_library(edge_dsp STATIC src/dsp/edge_dsp.c)
+add_library(EdgeSentinel::dsp ALIAS edge_dsp)
+set_target_properties(edge_dsp PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
+target_include_directories(edge_dsp PUBLIC include)
+target_link_libraries(edge_dsp PUBLIC m)
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(edge_dsp PRIVATE
+    -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion)
+  if(EDGESENTINEL_WARNINGS_AS_ERRORS)
+    target_compile_options(edge_dsp PRIVATE -Werror)
+  endif()
+endif()
+if(EDGESENTINEL_SANITIZER STREQUAL "address")
+  target_compile_options(edge_dsp PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(edge_dsp PUBLIC -fsanitize=address,undefined)
+elseif(EDGESENTINEL_SANITIZER STREQUAL "thread")
+  target_compile_options(edge_dsp PRIVATE -fsanitize=thread -fno-omit-frame-pointer)
+  target_link_options(edge_dsp PUBLIC -fsanitize=thread)
+endif()
+
 if(EDGESENTINEL_SANITIZER STREQUAL "address")
   if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     message(FATAL_ERROR "The address/undefined sanitizer preset requires GCC or Clang")
@@ -64,6 +84,7 @@ add_library(edge_core STATIC
 add_library(EdgeSentinel::core ALIAS edge_core)
 target_include_directories(edge_core PUBLIC include)
 target_link_libraries(edge_core PUBLIC
+  EdgeSentinel::dsp
   edge_project_options
   nlohmann_json::nlohmann_json
   Threads::Threads)
@@ -73,6 +94,9 @@ target_link_libraries(edge_daemon PRIVATE EdgeSentinel::core)
 
 add_executable(edge_supervisor apps/supervisor/main.cpp)
 target_link_libraries(edge_supervisor PRIVATE EdgeSentinel::core)
+
+add_executable(edge_dsp_benchmark benchmarks/dsp_benchmark.cpp)
+target_link_libraries(edge_dsp_benchmark PRIVATE EdgeSentinel::dsp edge_project_options)
 
 if(EDGESENTINEL_BUILD_HMI)
   find_package(Qt6 6.4 REQUIRED COMPONENTS Core Network Qml Quick)
@@ -98,6 +122,7 @@ if(BUILD_TESTING)
 
   add_executable(edge_unit_tests
     tests/unit/config_test.cpp
+    tests/unit/dsp_test.cpp
     tests/unit/frame_decoder_test.cpp
     tests/unit/hmi_state_test.cpp
     tests/unit/protocol_test.cpp
