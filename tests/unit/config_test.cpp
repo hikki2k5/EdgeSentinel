@@ -1,0 +1,71 @@
+#include "edgesentinel/config.hpp"
+
+#include <filesystem>
+#include <sstream>
+#include <string>
+
+#include <gtest/gtest.h>
+
+namespace {
+
+TEST(ConfigTest, UsesDocumentedDefaults) {
+    std::istringstream input{"# defaults only\n"};
+    const auto config = edgesentinel::parse_config(input);
+
+    EXPECT_EQ(config.bind_address, "127.0.0.1");
+    EXPECT_EQ(config.port, 9000);
+    EXPECT_EQ(config.max_clients, 128U);
+    EXPECT_EQ(config.worker_threads, 4U);
+}
+
+TEST(ConfigTest, LoadsDeterministicFixture) {
+    const auto path = std::filesystem::path{EDGESENTINEL_FIXTURE_DIR} / "minimal.conf";
+    const auto config = edgesentinel::load_config(path);
+
+    EXPECT_EQ(config.bind_address, "127.0.0.1");
+    EXPECT_EQ(config.port, 9100);
+    EXPECT_EQ(config.max_clients, 16U);
+    EXPECT_EQ(config.worker_threads, 2U);
+}
+
+TEST(ConfigTest, RejectsUnknownKey) {
+    std::istringstream input{"remote_control=true\n"};
+    EXPECT_THROW(static_cast<void>(edgesentinel::parse_config(input)), edgesentinel::ConfigError);
+}
+
+TEST(ConfigTest, RejectsDuplicateKey) {
+    std::istringstream input{"port=9000\nport=9001\n"};
+    EXPECT_THROW(static_cast<void>(edgesentinel::parse_config(input)), edgesentinel::ConfigError);
+}
+
+TEST(ConfigTest, RejectsMalformedLine) {
+    std::istringstream input{"port:9000\n"};
+    EXPECT_THROW(static_cast<void>(edgesentinel::parse_config(input)), edgesentinel::ConfigError);
+}
+
+TEST(ConfigTest, RejectsOutOfRangeValues) {
+    for (const std::string value :
+         {"port=0\n", "port=65536\n", "worker_threads=0\n", "max_clients=5000\n", "port=-1\n"}) {
+        std::istringstream input{value};
+        EXPECT_THROW(static_cast<void>(edgesentinel::parse_config(input)),
+                     edgesentinel::ConfigError)
+            << value;
+    }
+}
+
+TEST(ConfigTest, RejectsNonLoopbackBootstrapBind) {
+    std::istringstream input{"bind_address=0.0.0.0\n"};
+    EXPECT_THROW(static_cast<void>(edgesentinel::parse_config(input)), edgesentinel::ConfigError);
+}
+
+TEST(ConfigTest, RejectsOversizedInput) {
+    std::istringstream input{std::string((16U * 1024U) + 1U, '#')};
+    EXPECT_THROW(static_cast<void>(edgesentinel::parse_config(input)), edgesentinel::ConfigError);
+}
+
+TEST(ConfigTest, RejectsMissingFile) {
+    EXPECT_THROW(static_cast<void>(edgesentinel::load_config("definitely-not-present.conf")),
+                 edgesentinel::ConfigError);
+}
+
+} // namespace

@@ -1,0 +1,88 @@
+cmake_minimum_required(VERSION 3.24)
+
+project(EdgeSentinel VERSION 0.1.0 LANGUAGES CXX)
+
+include(CTest)
+include(FetchContent)
+
+option(EDGESENTINEL_WARNINGS_AS_ERRORS "Treat project warnings as errors" ON)
+set(EDGESENTINEL_SANITIZER "none" CACHE STRING "Sanitizer: none, address, or thread")
+set_property(CACHE EDGESENTINEL_SANITIZER PROPERTY STRINGS none address thread)
+
+add_library(edge_project_options INTERFACE)
+target_compile_features(edge_project_options INTERFACE cxx_std_20)
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(edge_project_options INTERFACE
+    -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion)
+  if(EDGESENTINEL_WARNINGS_AS_ERRORS)
+    target_compile_options(edge_project_options INTERFACE -Werror)
+  endif()
+elseif(MSVC)
+  target_compile_options(edge_project_options INTERFACE /W4 /permissive-)
+  if(EDGESENTINEL_WARNINGS_AS_ERRORS)
+    target_compile_options(edge_project_options INTERFACE /WX)
+  endif()
+endif()
+
+if(EDGESENTINEL_SANITIZER STREQUAL "address")
+  if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    message(FATAL_ERROR "The address/undefined sanitizer preset requires GCC or Clang")
+  endif()
+  target_compile_options(edge_project_options INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(edge_project_options INTERFACE -fsanitize=address,undefined)
+elseif(EDGESENTINEL_SANITIZER STREQUAL "thread")
+  if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    message(FATAL_ERROR "The thread sanitizer preset requires GCC or Clang")
+  endif()
+  target_compile_options(edge_project_options INTERFACE -fsanitize=thread -fno-omit-frame-pointer)
+  target_link_options(edge_project_options INTERFACE -fsanitize=thread)
+elseif(NOT EDGESENTINEL_SANITIZER STREQUAL "none")
+  message(FATAL_ERROR "Unknown EDGESENTINEL_SANITIZER=${EDGESENTINEL_SANITIZER}")
+endif()
+
+add_library(edge_core STATIC src/core/config.cpp)
+add_library(EdgeSentinel::core ALIAS edge_core)
+target_include_directories(edge_core PUBLIC include)
+target_link_libraries(edge_core PUBLIC edge_project_options)
+
+add_executable(edge_daemon apps/daemon/main.cpp)
+target_link_libraries(edge_daemon PRIVATE EdgeSentinel::core)
+
+add_executable(edge_supervisor apps/supervisor/main.cpp)
+target_link_libraries(edge_supervisor PRIVATE EdgeSentinel::core)
+
+if(BUILD_TESTING)
+  # GoogleTest is pinned to its upstream v1.15.2 release tag. The dependency is
+  # fetched only for test builds; edge_core and both executables have no ORT/Qt dependency.
+  set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+  set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+  FetchContent_Declare(
+    googletest
+    GIT_REPOSITORY https://github.com/google/googletest.git
+    GIT_TAG v1.15.2
+    GIT_SHALLOW TRUE)
+  FetchContent_MakeAvailable(googletest)
+
+  add_executable(edge_unit_tests tests/unit/config_test.cpp)
+  target_link_libraries(edge_unit_tests PRIVATE EdgeSentinel::core GTest::gtest_main)
+  target_compile_definitions(edge_unit_tests PRIVATE
+    EDGESENTINEL_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
+
+  # GCC ThreadSanitizer cannot reserve its shadow-memory layout under WSL2's
+  # default ASLR. Disable ASLR for the TSan test process only; sanitizer
+  # instrumentation and error reporting remain enabled.
+  if(EDGESENTINEL_SANITIZER STREQUAL "thread" AND EXISTS "/proc/sys/kernel/osrelease")
+    file(READ "/proc/sys/kernel/osrelease" EDGESENTINEL_KERNEL_RELEASE)
+    if(EDGESENTINEL_KERNEL_RELEASE MATCHES "[Mm]icrosoft.*WSL2")
+      find_program(EDGESENTINEL_SETARCH_EXECUTABLE setarch REQUIRED)
+      set_property(TARGET edge_unit_tests PROPERTY CROSSCOMPILING_EMULATOR
+        "${EDGESENTINEL_SETARCH_EXECUTABLE};${CMAKE_SYSTEM_PROCESSOR};-R")
+      message(STATUS "WSL2 detected: TSan tests will run with ASLR disabled")
+    endif()
+  endif()
+
+  include(GoogleTest)
+  gtest_discover_tests(edge_unit_tests DISCOVERY_TIMEOUT 30)
+endif()
+

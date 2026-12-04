@@ -1,0 +1,3 @@
+# M0 has no third-party Python runtime dependencies.
+# Keep this lock file empty until a Python package is introduced and can be pinned.
+
