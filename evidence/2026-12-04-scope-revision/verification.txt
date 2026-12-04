@@ -1,0 +1,25 @@
+Approved retained-scope harness revision
+Date (Asia/Saigon): 2026-12-04
+
+Baseline checkpoint before revision:
+  40cb536099b27500c69b065e5aa425dadeb14f4e
+
+Changes:
+  Retained M0–M4, revised M8, revised M9, and M10.
+  Deferred M5 DSP, M6 ONNX/AI, and M7 SIMD; original intent preserved in the harness.
+  Replaced retained inference terminology/dependencies with deterministic telemetry thresholds.
+  Added ADR-0001 and continuous gated advancement policy.
+
+Regression command:
+  bash scripts/format.sh --check
+  bash scripts/verify.sh --milestone M0
+
+Actual result:
+  Formatting PASS.
+  dev 9/9 PASS.
+  release 9/9 PASS.
+  ASan+UBSan 9/9 PASS with no finding.
+  TSan 9/9 PASS with no finding.
+  Verification entry point exit 0; 36/36 preset test executions passed.
+
+No M1 source was introduced by the scope revision.

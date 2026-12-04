@@ -1,12 +1,35 @@
-# Architecture status
+# EdgeSentinel retained architecture
 
-M0 establishes an independently buildable C++20 `edge_core` library and thin `edge_daemon` and
-`edge_supervisor` executable targets. The only implemented core seam is a strict bootstrap
-configuration parser. It accepts bounded numeric values, rejects unknown and duplicate keys, and
-restricts the bootstrap bind address to loopback. Configuration input is capped at 16 KiB before
-parsing, so malformed input cannot cause unbounded parser allocation.
+## Component view
 
-No file descriptors, threads, queues, inference sessions, network endpoints, or process ownership
-exist in M0. Their ownership and state-machine designs remain requirements for later explicitly
-approved milestones. The target architecture and protocol are defined in `PROJECT_HARNESS.md`.
+```mermaid
+flowchart LR
+  SIM[Python telemetry simulator] -->|framed TCP loopback| R[epoll reactor]
+  HMI[Qt/QML read-only HMI] -->|status polling| R
+  R --> V[protocol validation]
+  V --> Q[bounded priority queue]
+  Q --> W[fixed worker pool]
+  W --> B[threshold backend]
+  B --> C[bounded completion queue]
+  C -->|eventfd| R
+  R --> S[bounded health snapshot]
+  SUP[edge_supervisor] -->|owned child + heartbeat| R
+  SIL[Python SIL runner] --> SIM
+  SIL --> SUP
+```
 
+The reactor is the sole owner of listener/client sockets and socket writes. Workers receive value
+jobs and produce value completions carrying connection generation tokens. The supervisor is an
+independent process. The HMI is read-only and never participates in processing.
+
+## State and ownership invariants
+
+- Every FD has one RAII owner and is deregistered/closed once.
+- Input/output, queues, in-flight work, device snapshots, logs, and HMI histories are bounded.
+- The reactor never blocks on workers, inference, GUI, or queue capacity.
+- Workers never access connections or perform network I/O.
+- Deadlines and watchdog timeouts use monotonic clocks.
+- Invalid, expired, unavailable, and degraded work is UNKNOWN, never silently NORMAL.
+- Deferred DSP/AI/SIMD components are absent from the retained architecture.
+
+Detailed milestone acceptance and protocol semantics are in `PROJECT_HARNESS.md`.

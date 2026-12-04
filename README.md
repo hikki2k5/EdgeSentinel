@@ -5,6 +5,10 @@ The repository is currently at **Milestone M0 only**: build/test infrastructure 
 bootstrap configuration. It does not yet open sockets, supervise processes, perform inference, or
 control equipment.
 
+The approved retained roadmap is Linux networking, bounded concurrency, independent recovery,
+systems verification, ARM64/QEMU portability, and a read-only Qt/QML HMI with SIL-style tests.
+DSP, ONNX/AI inference, and SIMD are deferred by ADR-0001 and are not implemented dependencies.
+
 ## Prerequisites
 
 - Ubuntu 24.04 or another recent Linux distribution
@@ -56,6 +60,6 @@ runtime dependencies; the empty lock records that fact.
 `cmake --preset arm64` expects `aarch64-linux-gnu-g++`. Set `AARCH64_SYSROOT` when a separate
 sysroot is required. Execution/QEMU validation belongs to M8 and is not claimed by M0.
 
-See `docs/PROJECT_HARNESS.md` for requirements, `docs/PROGRESS.md` for actual gate state, and
-`docs/KNOWN_LIMITATIONS.md` for blockers.
+See `docs/PROJECT_HARNESS.md` for retained/deferred requirements, ADR-0001 for the approved scope,
+`docs/PROGRESS.md` for actual gate state, and `docs/KNOWN_LIMITATIONS.md` for blockers.
 

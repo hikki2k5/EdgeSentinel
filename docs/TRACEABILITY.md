@@ -1,16 +1,22 @@
 # Requirements traceability
 
-| Requirement | Implementation | Tests/checks | Evidence | Status |
-|---|---|---|---|---|
-| P1-01: project skeleton and CMake targets | `CMakeLists.txt`, `include/`, `src/`, `apps/`, repository directories | Clean WSL2 configure/build of all six build presets | `evidence/2026-12-04-m0/wsl-verification.txt` | PASS |
-| P1-01: core builds without ORT/Qt | `edge_core` has only standard-library dependencies | dev, release, sanitizer, edge, and ARM64 builds; native dependency inspection | `evidence/2026-12-04-m0/wsl-verification.txt` | PASS |
-| P1-01: GoogleTest and deterministic fixtures | `tests/unit/config_test.cpp`, `tests/fixtures/minimal.conf` | 9 tests in each of dev, release, ASan+UBSan, and TSan | `evidence/2026-12-04-m0/wsl-verification.txt` | PASS (36/36) |
-| P1-01: minimal config parser | `include/edgesentinel/config.hpp`, `src/core/config.cpp` | defaults, fixture, unknown, duplicate, malformed, numeric bounds, loopback, input-size and missing-file tests | `evidence/2026-12-04-m0/wsl-verification.txt` | PASS |
-| P1-01: presets and verification entry point | `CMakePresets.json`, `scripts/verify.sh` | dev/release/ASan+UBSan/TSan entry point plus edge/ARM64 builds | `evidence/2026-12-04-m0/wsl-verification.txt` | PASS |
-| P1-01: formatting/lint and Python lock | `.clang-format`, `.clang-tidy`, `.editorconfig`, `python/requirements-dev.lock` | clang-format 18.1.3 check; clang-tidy executed | `evidence/2026-12-04-m0/wsl-verification.txt` | PASS |
-| P1-01: Linux CI | `.github/workflows/ci.yml` | Linux core and separate sanitizer jobs defined; equivalent WSL commands passed locally | `evidence/2026-12-04-m0/wsl-verification.txt` | PASS (definition); external run NOT RUN |
-| P1-01: reproducible instructions | `README.md`, `docs/KNOWN_LIMITATIONS.md` | README dev configure/build/CTest from isolated clean-source copy | `evidence/2026-12-04-m0/wsl-verification.txt` | PASS |
+| Requirement | Milestone | Planned implementation/tests | Evidence/status |
+|---|---|---|---|
+| P1-01 bootstrap | M0 | CMake targets/presets, config parser, 9 tests, sanitizers, clean build | PASS — `evidence/2026-12-04-m0/` |
+| P1-02 ownership/framing | M1 | UniqueFd, FrameDecoder, partial/coalesced/invalid frame tests | TODO |
+| P1-03 epoll/protocol | M1 | reactor, bounded connections/I/O, JSON schema, TCP integration | TODO |
+| P1-04 bounded concurrency | M2 | priority queue, workers, eventfd completions, fairness/saturation | TODO |
+| P1-05 deadlines/backpressure | M2 | steady deadlines, BUSY, per-client cap, disconnect/orphan tests | TODO |
+| P1-06 supervisor | M3 | child ownership, heartbeat, stop/reap/restart policy tests | TODO |
+| P1-07 degradation/recovery | M3 | structured faults, UNKNOWN semantics, crash/stall/recovery scenarios | TODO |
+| P1-08 systems gate | M4 | logs/metrics, regression, sanitizers, Valgrind/GDB, load/bench evidence | TODO |
+| P2-01 DSP | M5 | preserved deferred specification | DEFERRED — ADR-0001 |
+| P2-02 ONNX/AI | M6 | preserved deferred specification | DEFERRED — ADR-0001 |
+| P2-03 SIMD | M7 | preserved deferred specification | DEFERRED — ADR-0001 |
+| P2-04 ARM64 retained | M8 | cross-build, ELF validation, QEMU telemetry/network/reliability smoke | TODO |
+| P2-05 HMI retained | M9 | Qt bridge/QML state, stale/reconnect/bounds tests | TODO |
+| P2-06 SIL retained | M9 | seeded nominal/warning/fault/recovery scenarios | TODO |
+| P2-07 final audit | M10 | retained requirements/evidence/clean-source audit and deliverables | TODO |
 
-M1–M10 requirements and T01–T15 remain TODO and are not represented as passing M0 tests. The ARM64
-compile/QEMU checks above validate only the M0 scaffold, not the M8/P2-04 acceptance gate.
-
+Retained test IDs T01–T09, T13R–T15R are defined in `PROJECT_HARNESS.md`. No deferred test is
+reported as retained PASS.

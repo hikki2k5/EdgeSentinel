@@ -2,24 +2,22 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: $0 --phase {1|2}" >&2
+  echo "usage: $0 --milestone M0 | --phase 1" >&2
 }
 
-phase=""
-if [[ $# -eq 2 && "$1" == "--phase" ]]; then
-  phase="$2"
+requested=""
+if [[ $# -eq 2 && "$1" == "--milestone" ]]; then
+  requested="$2"
+elif [[ $# -eq 2 && "$1" == "--phase" && "$2" == "1" ]]; then
+  requested="M0"
 else
   usage
   exit 64
 fi
 
-if [[ "$phase" == "2" ]]; then
-  echo "BLOCKED: Phase 2 is not implemented; current approved milestone is M0." >&2
+if [[ "$requested" != "M0" ]]; then
+  echo "BLOCKED: ${requested} has not yet reached its verification gate." >&2
   exit 2
-fi
-if [[ "$phase" != "1" ]]; then
-  usage
-  exit 64
 fi
 
 for tool in cmake ninja git; do
@@ -44,5 +42,4 @@ run_preset release
 run_preset asan
 run_preset tsan
 
-echo "PASS: Phase 1 checks currently implemented through M0"
-
+echo "PASS: M0 checks"

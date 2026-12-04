@@ -1,21 +1,43 @@
 # AGENTS.md — EdgeSentinel engineering harness
 
 ## Authority and scope
-Read `docs/PROJECT_HARNESS.md` in full, then `docs/PROGRESS.md`, `docs/TRACEABILITY.md` and relevant ADRs (create progress/traceability in M0 if absent). Only Phase 1 Systems & Infrastructure and Phase 2 Edge AI & DSP. No 4G/5G Layer 1, LLM, Java, Kafka, GPU or Kubernetes. Simulated equipment monitoring, not safety-certified/hard-real-time/HIL. No real device control. Work within this repo only.
 
-## Workflow (one milestone per approved turn)
-1. Inspect repo/git status and environment; identify requested milestone and requirement IDs. Give a concise plan and proposed tests. Do not advance to later milestones without explicit approval.
-2. Implement smallest coherent change, including tests; preserve existing behavior and interfaces. Record intentional design deviations as proposed ADRs; seek approval before changing requirements.
-3. Run actual build/tests and regression gates. Use `scripts/verify.sh` and CMake/CTest presets once available. Use separate ASan/UBSan and TSan builds. No weakening tests to pass. Never fabricate output, timings, screenshots or deployment.
-4. Inspect diff for FD ownership, race conditions, memory bounds, queue saturation, deadline semantics, failure handling, model parity and portability as relevant. Fix findings or mark blockers.
-5. Update PROGRESS and TRACEABILITY with commands, evidence, actual pass/fail/blocked status and remaining risk. Report changed files, test counts/outcomes, evidence paths and next milestone. Stop for review.
+Read `docs/PROJECT_HARNESS.md` in full, then `docs/PROGRESS.md`,
+`docs/TRACEABILITY.md`, `docs/KNOWN_LIMITATIONS.md`, and relevant ADRs. The approved retained
+sequence is M0, M1, M2, M3, M4, revised M8, revised M9, and M10. M5–M7 are deferred. No DSP/FFT,
+ONNX/AI inference, SIMD, telecom Layer 1, Java, Kafka, GPU, Kubernetes, firmware, drivers, AUTOSAR,
+or real equipment control. Work within this repository only.
+
+## Workflow
+
+The approval recorded by ADR-0001 authorizes continuous advancement in this exact order:
+M1 → M2 → M3 → M4 → M8 → M9 → M10. For every milestone:
+
+1. Inspect state and requirements; give a concise plan and proposed tests.
+2. Implement the smallest coherent change with tests. Preserve interfaces unless the approved
+   harness requires a change. Record deliberate deviations in an ADR.
+3. Run actual builds, tests, and regression gates through WSL2 Ubuntu. Use separate ASan+UBSan and
+   TSan builds. Never weaken tests or fabricate evidence.
+4. Review FD ownership, races, bounds, overload, deadlines, recovery, portability, and failure
+   semantics as relevant. Fix findings before advancing.
+5. Update progress, traceability, limitations, and evidence; create a local Git checkpoint.
+6. Advance automatically only after all mandatory gates pass. Stop and report BLOCKED if an
+   environmental or technical blocker cannot be safely resolved.
 
 ## Non-negotiable implementation rules
-- RAII, one owner per resource, no detached threads, reactor owns sockets, bounded buffers/queues and explicit overload errors. Use monotonic time for deadlines. Do not call inference from the reactor or block GUI thread.
-- Unknown/degraded is never falsely normal. Independent supervisor detects failure and caps restart attempts. Local-only test fault injection; no remote crash or control endpoint.
-- Keep core buildable without ORT/Qt; pin dependency versions and model manifest. Scalar reference must remain valid; guard ISA dispatch and test tails. Distinguish ARM cross-build, QEMU smoke and actual physical deployment.
-- Actual measurements only; state machine, failure recovery, tests and evidence matter more than feature count. Missing tools/deps = BLOCKED or explicit optional SKIP, not PASS.
-- No global installs, secrets, external publication, remote push, destructive git operations or unrelated repo changes without explicit authorization.
+
+- RAII and one owner per resource; no detached threads. The reactor owns sockets and socket writes.
+- Bounded buffers, queues, registries, histories, and work per event. Overload is explicit.
+- Use monotonic time for deadlines/timeouts. Do not block the GUI thread.
+- Unknown/degraded is never falsely normal. The independent supervisor has bounded restarts.
+- Fault injection is local and test-only; no remote crash/control endpoint.
+- Core builds without Qt. Pin dependency versions and record license/provenance.
+- Distinguish native, cross-build, QEMU, and physical-device evidence.
+- Missing tools/dependencies are BLOCKED or explicit optional SKIP, never PASS.
+- No global installs, secrets, external publication, remote push, destructive Git operations, or
+  unrelated repository changes without explicit authorization.
 
 ## Completion report format
-Milestone / requirement IDs; changes; commands executed and actual results; tests PASS/FAIL/BLOCKED/NOT RUN; evidence paths; limitations/risks; next milestone (not implemented yet).
+
+Milestone and requirement IDs; changes; commands and actual results; tests
+PASS/FAIL/BLOCKED/NOT RUN; evidence; limitations/risks; Git checkpoint; next milestone.
