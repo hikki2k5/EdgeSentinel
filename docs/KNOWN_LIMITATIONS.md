@@ -1,7 +1,9 @@
 # Known limitations
 
-- M0 contains build/test scaffolding and configuration validation only. Networking starts at M1;
-  concurrency, supervisor behavior, DSP/inference, ARM execution, and HMI work are not implemented.
+- M1 networking is implemented and verified. Threshold evaluation is intentionally synchronous in
+  M1; bounded queues, worker scheduling, backpressure statuses, and deadlines begin in M2.
+- The `edge_supervisor` target still has only its M0 bootstrap behavior. Independent watchdog and
+  restart behavior begin in M3 and must not yet be claimed.
 - M5–M7 DSP, ONNX/AI inference, and SIMD are deferred by ADR-0001 and are not dependencies of the
   retained project. No claim should imply those capabilities exist.
 - GoogleTest v1.15.2 is fetched during test configuration, so first-time test builds require access

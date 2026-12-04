@@ -1,9 +1,10 @@
 # EdgeSentinel
 
 EdgeSentinel is a Linux-first C++20 prototype for simulated industrial equipment monitoring.
-The repository is currently at **Milestone M0 only**: build/test infrastructure and a validated
-bootstrap configuration. It does not yet open sockets, supervise processes, perform inference, or
-control equipment.
+**M1 Linux networking is verified:** the daemon accepts bounded framed telemetry/status requests on
+loopback using nonblocking sockets and level-triggered epoll. Concurrency and the independent
+supervisor are introduced in M2 and M3; the current M1 threshold evaluation is synchronous and
+bounded. The project never controls equipment.
 
 The approved retained roadmap is Linux networking, bounded concurrency, independent recovery,
 systems verification, ARM64/QEMU portability, and a read-only Qt/QML HMI with SIL-style tests.
@@ -36,15 +37,21 @@ On WSL2, the TSan test process is launched through `setarch <machine> -R` becaus
 reserve its shadow-memory layout with WSL2's default ASLR. This changes only the test process memory
 layout; TSan instrumentation and failure reporting remain enabled.
 
-Run the M0 bootstrap executables after a development build:
+Run the M1 daemon after a development build:
 
 ```bash
 ./build/dev/edge_daemon configs/default.conf
-./build/dev/edge_supervisor configs/default.conf
 ```
 
-These commands validate configuration and print M0 bootstrap state only. M1 networking and M3
-supervisor behavior are intentionally not implemented.
+Stop it with `SIGINT`/Ctrl-C or `SIGTERM`. The server listens only on `127.0.0.1` and uses a 4-byte
+big-endian JSON payload length. Telemetry requests require 256 finite samples at 1024 Hz; status
+requests are read-only. See `docs/PROJECT_HARNESS.md` for the exact schema and bounds.
+
+Run the verified M1 gate with:
+
+```bash
+bash scripts/verify.sh --milestone M1
+```
 
 ## Formatting
 
@@ -58,7 +65,7 @@ runtime dependencies; the empty lock records that fact.
 ## Cross-build preset
 
 `cmake --preset arm64` expects `aarch64-linux-gnu-g++`. Set `AARCH64_SYSROOT` when a separate
-sysroot is required. Execution/QEMU validation belongs to M8 and is not claimed by M0.
+sysroot is required. Retained networking/reliability QEMU validation belongs to revised M8.
 
 See `docs/PROJECT_HARNESS.md` for retained/deferred requirements, ADR-0001 for the approved scope,
 `docs/PROGRESS.md` for actual gate state, and `docs/KNOWN_LIMITATIONS.md` for blockers.

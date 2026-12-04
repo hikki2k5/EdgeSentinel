@@ -13,6 +13,10 @@ struct ServiceConfig final {
     std::uint16_t port{9000};
     std::uint32_t max_clients{128};
     std::uint32_t worker_threads{4};
+    std::uint32_t max_frame_bytes{64U * 1024U};
+    std::uint32_t max_input_bytes{128U * 1024U};
+    std::uint32_t max_output_bytes{128U * 1024U};
+    double warning_peak{1.0};
 };
 
 class ConfigError final : public std::runtime_error {

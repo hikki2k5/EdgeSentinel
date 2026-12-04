@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: $0 --milestone M0 | --phase 1" >&2
+  echo "usage: $0 --milestone {M0|M1} | --phase 1" >&2
 }
 
 requested=""
@@ -15,7 +15,7 @@ else
   exit 64
 fi
 
-if [[ "$requested" != "M0" ]]; then
+if [[ "$requested" != "M0" && "$requested" != "M1" ]]; then
   echo "BLOCKED: ${requested} has not yet reached its verification gate." >&2
   exit 2
 fi
@@ -42,4 +42,4 @@ run_preset release
 run_preset asan
 run_preset tsan
 
-echo "PASS: M0 checks"
+echo "PASS: ${requested} checks"

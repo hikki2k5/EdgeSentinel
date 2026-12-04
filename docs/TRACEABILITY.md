@@ -3,8 +3,8 @@
 | Requirement | Milestone | Planned implementation/tests | Evidence/status |
 |---|---|---|---|
 | P1-01 bootstrap | M0 | CMake targets/presets, config parser, 9 tests, sanitizers, clean build | PASS — `evidence/2026-12-04-m0/` |
-| P1-02 ownership/framing | M1 | UniqueFd, FrameDecoder, partial/coalesced/invalid frame tests | TODO |
-| P1-03 epoll/protocol | M1 | reactor, bounded connections/I/O, JSON schema, TCP integration | TODO |
+| P1-02 ownership/framing | M1 | UniqueFd; bounded FrameDecoder; fragmented/coalesced/invalid/half-close/FD cleanup tests | PASS — `evidence/2026-12-04-m1/` |
+| P1-03 epoll/protocol | M1 | level-triggered reactor; bounded I/O; strict JSON; TCP, slow-reader/output-cap/reconnect/multi-client integration | PASS — `evidence/2026-12-04-m1/` |
 | P1-04 bounded concurrency | M2 | priority queue, workers, eventfd completions, fairness/saturation | TODO |
 | P1-05 deadlines/backpressure | M2 | steady deadlines, BUSY, per-client cap, disconnect/orphan tests | TODO |
 | P1-06 supervisor | M3 | child ownership, heartbeat, stop/reap/restart policy tests | TODO |

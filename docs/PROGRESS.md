@@ -3,7 +3,7 @@
 | Milestone | Requirements | Status | Checkpoint/evidence | Remaining issue |
 |---|---|---|---|---|
 | M0 | P1-01 | PASS | `40cb536`; `evidence/2026-12-04-m0/` | Hosted CI not observed |
-| M1 | P1-02, P1-03 | TODO | — | Linux networking not started |
+| M1 | P1-02, P1-03 | PASS | `evidence/2026-12-04-m1/`; checkpoint message `checkpoint: verified M1 Linux networking` | Threshold work remains synchronous until M2 |
 | M2 | P1-04, P1-05 | TODO | — | Concurrency not started |
 | M3 | P1-06, P1-07 | TODO | — | Recovery not started |
 | M4 | P1-08 | TODO | — | Systems release gate not started |

@@ -5,6 +5,19 @@ project(EdgeSentinel VERSION 0.1.0 LANGUAGES CXX)
 include(CTest)
 include(FetchContent)
 
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  message(FATAL_ERROR "EdgeSentinel retained core requires Linux/POSIX")
+endif()
+
+set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
+set(JSON_Install OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+  nlohmann_json
+  URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+  URL_HASH SHA256=d6c65aca6b1ed68e7a182f4757257b107ae403032760ed6ef121c9d55e81757d)
+FetchContent_MakeAvailable(nlohmann_json)
+find_package(Threads REQUIRED)
+
 option(EDGESENTINEL_WARNINGS_AS_ERRORS "Treat project warnings as errors" ON)
 set(EDGESENTINEL_SANITIZER "none" CACHE STRING "Sanitizer: none, address, or thread")
 set_property(CACHE EDGESENTINEL_SANITIZER PROPERTY STRINGS none address thread)
@@ -41,10 +54,17 @@ elseif(NOT EDGESENTINEL_SANITIZER STREQUAL "none")
   message(FATAL_ERROR "Unknown EDGESENTINEL_SANITIZER=${EDGESENTINEL_SANITIZER}")
 endif()
 
-add_library(edge_core STATIC src/core/config.cpp)
+add_library(edge_core STATIC
+  src/core/config.cpp
+  src/core/protocol.cpp
+  src/net/frame_decoder.cpp
+  src/net/reactor.cpp)
 add_library(EdgeSentinel::core ALIAS edge_core)
 target_include_directories(edge_core PUBLIC include)
-target_link_libraries(edge_core PUBLIC edge_project_options)
+target_link_libraries(edge_core PUBLIC
+  edge_project_options
+  nlohmann_json::nlohmann_json
+  Threads::Threads)
 
 add_executable(edge_daemon apps/daemon/main.cpp)
 target_link_libraries(edge_daemon PRIVATE EdgeSentinel::core)
@@ -64,7 +84,11 @@ if(BUILD_TESTING)
     GIT_SHALLOW TRUE)
   FetchContent_MakeAvailable(googletest)
 
-  add_executable(edge_unit_tests tests/unit/config_test.cpp)
+  add_executable(edge_unit_tests
+    tests/unit/config_test.cpp
+    tests/unit/frame_decoder_test.cpp
+    tests/unit/protocol_test.cpp
+    tests/unit/unique_fd_test.cpp)
   target_link_libraries(edge_unit_tests PRIVATE EdgeSentinel::core GTest::gtest_main)
   target_compile_definitions(edge_unit_tests PRIVATE
     EDGESENTINEL_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
@@ -76,13 +100,31 @@ if(BUILD_TESTING)
     file(READ "/proc/sys/kernel/osrelease" EDGESENTINEL_KERNEL_RELEASE)
     if(EDGESENTINEL_KERNEL_RELEASE MATCHES "[Mm]icrosoft.*WSL2")
       find_program(EDGESENTINEL_SETARCH_EXECUTABLE setarch REQUIRED)
-      set_property(TARGET edge_unit_tests PROPERTY CROSSCOMPILING_EMULATOR
+      set(EDGESENTINEL_TSAN_TEST_LAUNCHER
         "${EDGESENTINEL_SETARCH_EXECUTABLE};${CMAKE_SYSTEM_PROCESSOR};-R")
+      set_property(TARGET edge_unit_tests PROPERTY CROSSCOMPILING_EMULATOR
+        "${EDGESENTINEL_TSAN_TEST_LAUNCHER}")
       message(STATUS "WSL2 detected: TSan tests will run with ASLR disabled")
     endif()
   endif()
 
   include(GoogleTest)
   gtest_discover_tests(edge_unit_tests DISCOVERY_TIMEOUT 30)
+
+  if(NOT CMAKE_CROSSCOMPILING)
+    find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
+    add_test(
+      NAME edge_network_integration
+      COMMAND "${Python3_EXECUTABLE}"
+              "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/network_integration.py"
+              --daemon "$<TARGET_FILE:edge_daemon>")
+    set_tests_properties(edge_network_integration PROPERTIES TIMEOUT 30)
+    if(EDGESENTINEL_TSAN_TEST_LAUNCHER)
+      string(JOIN " " EDGESENTINEL_TSAN_DAEMON_LAUNCHER
+        ${EDGESENTINEL_TSAN_TEST_LAUNCHER})
+      set_tests_properties(edge_network_integration PROPERTIES
+        ENVIRONMENT "EDGESENTINEL_DAEMON_LAUNCHER=${EDGESENTINEL_TSAN_DAEMON_LAUNCHER}")
+    endif()
+  endif()
 endif()
 

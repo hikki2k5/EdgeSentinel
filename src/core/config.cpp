@@ -1,6 +1,7 @@
 #include "edgesentinel/config.hpp"
 
 #include <charconv>
+#include <cmath>
 #include <fstream>
 #include <set>
 #include <sstream>
@@ -24,6 +25,16 @@ namespace {
     const auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), parsed);
     if (error != std::errc{} || end != value.data() + value.size() || parsed < minimum ||
         parsed > maximum) {
+        throw ConfigError("invalid value for " + std::string(key));
+    }
+    return parsed;
+}
+
+[[nodiscard]] double parse_positive_double(std::string_view value, std::string_view key) {
+    double parsed = 0.0;
+    const auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), parsed);
+    if (error != std::errc{} || end != value.data() + value.size() || !std::isfinite(parsed) ||
+        parsed <= 0.0) {
         throw ConfigError("invalid value for " + std::string(key));
     }
     return parsed;
@@ -81,11 +92,22 @@ ServiceConfig parse_config(std::istream& input) {
             config.max_clients = parse_unsigned(value, key, 1, 4096);
         } else if (key == "worker_threads") {
             config.worker_threads = parse_unsigned(value, key, 1, 256);
+        } else if (key == "max_frame_bytes") {
+            config.max_frame_bytes = parse_unsigned(value, key, 1, 1024U * 1024U);
+        } else if (key == "max_input_bytes") {
+            config.max_input_bytes = parse_unsigned(value, key, 4, 2U * 1024U * 1024U);
+        } else if (key == "max_output_bytes") {
+            config.max_output_bytes = parse_unsigned(value, key, 4, 2U * 1024U * 1024U);
+        } else if (key == "warning_peak") {
+            config.warning_peak = parse_positive_double(value, key);
         } else {
             throw ConfigError("unknown key: " + std::string(key));
         }
     }
 
+    if (config.max_input_bytes < config.max_frame_bytes + 4U) {
+        throw ConfigError("max_input_bytes must hold one complete frame");
+    }
     return config;
 }
 

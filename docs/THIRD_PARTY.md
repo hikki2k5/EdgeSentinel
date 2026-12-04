@@ -12,6 +12,15 @@
 The tag is explicitly pinned in `CMakeLists.txt`. A future dependency update must review the
 upstream release and license before changing that pin.
 
+## JSON for Modern C++
+
+- Version: v3.11.3
+- Source: <https://github.com/nlohmann/json>
+- Archive SHA-256: `d6c65aca6b1ed68e7a182f4757257b107ae403032760ed6ef121c9d55e81757d`
+- License: MIT
+- License SHA-256: `86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14`
+- Use: strict protocol parsing/serialization in `edge_core`
+
 ## GitHub Actions checkout
 
 CI uses `actions/checkout` v4.2.2 pinned to commit
