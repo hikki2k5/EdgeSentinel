@@ -2,25 +2,17 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: $0 --milestone {M0|M1|M2|M3|M4|M8|M9|M10} | --phase 1" >&2
+  echo "usage: $0 --all | --phase 1" >&2
 }
 
-requested=""
-if [[ $# -eq 2 && "$1" == "--milestone" ]]; then
-  requested="$2"
+label=""
+if [[ $# -eq 1 && "$1" == "--all" ]]; then
+  label="full verification"
 elif [[ $# -eq 2 && "$1" == "--phase" && "$2" == "1" ]]; then
-  requested="M0"
+  label="bootstrap verification"
 else
   usage
   exit 64
-fi
-
-if [[ "$requested" != "M0" && "$requested" != "M1" && "$requested" != "M2" &&
-      "$requested" != "M3" && "$requested" != "M4" ]]; then
-  if [[ "$requested" != "M8" && "$requested" != "M9" && "$requested" != "M10" ]]; then
-    echo "BLOCKED: ${requested} has not yet reached its verification gate." >&2
-    exit 2
-  fi
 fi
 
 for tool in cmake ninja git; do
@@ -45,4 +37,4 @@ run_preset release
 run_preset asan
 run_preset tsan
 
-echo "PASS: ${requested} checks"
+echo "PASS: ${label}"

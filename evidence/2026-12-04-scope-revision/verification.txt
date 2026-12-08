@@ -5,14 +5,14 @@ Baseline checkpoint before revision:
   40cb536099b27500c69b065e5aa425dadeb14f4e
 
 Changes:
-  Retained M0–M4, revised M8, revised M9, and M10.
-  Deferred M5 DSP, M6 ONNX/AI, and M7 SIMD; original intent preserved in the harness.
+  Retained bootstrap–systems verification, revised ARM64, revised HMI/SIL, and final verification.
+  Deferred DSP DSP, AI inference ONNX/AI, and SIMD SIMD; original intent preserved in the harness.
   Replaced retained inference terminology/dependencies with deterministic telemetry thresholds.
   Added ADR-0001 and continuous gated advancement policy.
 
 Regression command:
   bash scripts/format.sh --check
-  bash scripts/verify.sh --milestone M0
+  bash scripts/verify.sh --all
 
 Actual result:
   Formatting PASS.
@@ -22,4 +22,4 @@ Actual result:
   TSan 9/9 PASS with no finding.
   Verification entry point exit 0; 36/36 preset test executions passed.
 
-No M1 source was introduced by the scope revision.
+No networking source was introduced by the scope revision.

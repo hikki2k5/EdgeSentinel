@@ -1,0 +1,379 @@
+== configure: dev ==
+Preset CMake variables:
+
+  BUILD_TESTING="ON"
+  CMAKE_BUILD_TYPE="Debug"
+  CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+  EDGESENTINEL_WARNINGS_AS_ERRORS="ON"
+
+-- Using the multi-header code from /mnt/d/c++/EdgeSentinel/build/dev/_deps/nlohmann_json-src/include/
+-- Configuring done (4.2s)
+-- Generating done (0.8s)
+-- Build files have been written to: /mnt/d/c++/EdgeSentinel/build/dev
+== build: dev ==
+ninja: no work to do.
+== test: dev ==
+Test project /mnt/d/c++/EdgeSentinel/build/dev
+      Start  1: ConfigTest.UsesDocumentedDefaults
+ 1/32 Test  #1: ConfigTest.UsesDocumentedDefaults ...........................................   Passed    0.02 sec
+      Start  2: ConfigTest.LoadsDeterministicFixture
+ 2/32 Test  #2: ConfigTest.LoadsDeterministicFixture ........................................   Passed    0.03 sec
+      Start  3: ConfigTest.RejectsUnknownKey
+ 3/32 Test  #3: ConfigTest.RejectsUnknownKey ................................................   Passed    0.03 sec
+      Start  4: ConfigTest.RejectsDuplicateKey
+ 4/32 Test  #4: ConfigTest.RejectsDuplicateKey ..............................................   Passed    0.03 sec
+      Start  5: ConfigTest.RejectsMalformedLine
+ 5/32 Test  #5: ConfigTest.RejectsMalformedLine .............................................   Passed    0.03 sec
+      Start  6: ConfigTest.RejectsOutOfRangeValues
+ 6/32 Test  #6: ConfigTest.RejectsOutOfRangeValues ..........................................   Passed    0.03 sec
+      Start  7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold
+ 7/32 Test  #7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold ..........................   Passed    0.03 sec
+      Start  8: ConfigTest.RejectsNonLoopbackBootstrapBind
+ 8/32 Test  #8: ConfigTest.RejectsNonLoopbackBootstrapBind ..................................   Passed    0.03 sec
+      Start  9: ConfigTest.RejectsOversizedInput
+ 9/32 Test  #9: ConfigTest.RejectsOversizedInput ............................................   Passed    0.02 sec
+      Start 10: ConfigTest.RejectsMissingFile
+10/32 Test #10: ConfigTest.RejectsMissingFile ...............................................   Passed    0.03 sec
+      Start 11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody
+11/32 Test #11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody .............................   Passed    0.02 sec
+      Start 12: FrameDecoderTest.ExtractsCoalescedFrames
+12/32 Test #12: FrameDecoderTest.ExtractsCoalescedFrames ....................................   Passed    0.02 sec
+      Start 13: FrameDecoderTest.RejectsZeroAndOversizedLengths
+13/32 Test #13: FrameDecoderTest.RejectsZeroAndOversizedLengths .............................   Passed    0.02 sec
+      Start 14: FrameDecoderTest.EnforcesInputBufferBound
+14/32 Test #14: FrameDecoderTest.EnforcesInputBufferBound ...................................   Passed    0.02 sec
+      Start 15: ProtocolTest.ParsesAndEvaluatesNormalTelemetry
+15/32 Test #15: ProtocolTest.ParsesAndEvaluatesNormalTelemetry ..............................   Passed    0.03 sec
+      Start 16: ProtocolTest.WarningThresholdIsInclusive
+16/32 Test #16: ProtocolTest.WarningThresholdIsInclusive ....................................   Passed    0.03 sec
+      Start 17: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples
+17/32 Test #17: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples ........................   Passed    0.03 sec
+      Start 18: ProtocolTest.ParsesStrictStatusRequest
+18/32 Test #18: ProtocolTest.ParsesStrictStatusRequest ......................................   Passed    0.03 sec
+      Start 19: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples
+19/32 Test #19: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples ..........................   Passed    0.03 sec
+      Start 20: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson
+20/32 Test #20: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson .......................   Passed    0.03 sec
+      Start 21: ProtocolTest.FailureResponseNeverLooksHealthy
+21/32 Test #21: ProtocolTest.FailureResponseNeverLooksHealthy ...............................   Passed    0.03 sec
+      Start 22: ProtocolTest.FramesSerializedPayload
+22/32 Test #22: ProtocolTest.FramesSerializedPayload ........................................   Passed    0.02 sec
+      Start 23: BoundedPriorityQueueTest.EnforcesCapacityAndClosure
+23/32 Test #23: BoundedPriorityQueueTest.EnforcesCapacityAndClosure .........................   Passed    0.03 sec
+      Start 24: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation
+24/32 Test #24: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation .........   Passed    0.03 sec
+      Start 25: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend
+25/32 Test #25: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend ...   Passed    0.03 sec
+      Start 26: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission
+26/32 Test #26: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission .....   Passed    0.03 sec
+      Start 27: UniqueFdTest.OwnsAndClosesDescriptor
+27/32 Test #27: UniqueFdTest.OwnsAndClosesDescriptor ........................................   Passed    0.03 sec
+      Start 28: UniqueFdTest.MoveTransfersSingleOwnership
+28/32 Test #28: UniqueFdTest.MoveTransfersSingleOwnership ...................................   Passed    0.03 sec
+      Start 29: UniqueFdTest.ReleaseRelinquishesOwnership
+29/32 Test #29: UniqueFdTest.ReleaseRelinquishesOwnership ...................................   Passed    0.03 sec
+      Start 30: edge_network_integration
+30/32 Test #30: edge_network_integration ....................................................   Passed    0.58 sec
+      Start 31: edge_concurrency_integration
+31/32 Test #31: edge_concurrency_integration ................................................   Passed    1.13 sec
+      Start 32: edge_supervisor_integration
+32/32 Test #32: edge_supervisor_integration .................................................   Passed    0.96 sec
+
+100% tests passed, 0 tests failed out of 32
+
+Total Test time (real) =   4.41 sec
+== configure: release ==
+Preset CMake variables:
+
+  BUILD_TESTING="ON"
+  CMAKE_BUILD_TYPE="Release"
+  CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+  EDGESENTINEL_WARNINGS_AS_ERRORS="ON"
+
+-- Using the multi-header code from /mnt/d/c++/EdgeSentinel/build/release/_deps/nlohmann_json-src/include/
+-- Configuring done (3.7s)
+-- Generating done (0.7s)
+-- Build files have been written to: /mnt/d/c++/EdgeSentinel/build/release
+== build: release ==
+[1/14] Building CXX object CMakeFiles/edge_daemon.dir/apps/daemon/main.cpp.o
+[2/14] Building CXX object CMakeFiles/edge_core.dir/src/core/config.cpp.o
+[3/14] Building CXX object CMakeFiles/edge_supervisor.dir/apps/supervisor/main.cpp.o
+[4/14] Building CXX object CMakeFiles/edge_core.dir/src/core/work_scheduler.cpp.o
+[5/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/frame_decoder_test.cpp.o
+[6/14] Building CXX object CMakeFiles/edge_core.dir/src/net/reactor.cpp.o
+[7/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/config_test.cpp.o
+[8/14] Building CXX object CMakeFiles/edge_core.dir/src/core/protocol.cpp.o
+[9/14] Linking CXX static library libedge_core.a
+[10/14] Linking CXX executable edge_supervisor
+[11/14] Linking CXX executable edge_daemon
+[12/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/protocol_test.cpp.o
+[13/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/work_scheduler_test.cpp.o
+[14/14] Linking CXX executable edge_unit_tests
+== test: release ==
+Test project /mnt/d/c++/EdgeSentinel/build/release
+      Start  1: ConfigTest.UsesDocumentedDefaults
+ 1/32 Test  #1: ConfigTest.UsesDocumentedDefaults ...........................................   Passed    0.02 sec
+      Start  2: ConfigTest.LoadsDeterministicFixture
+ 2/32 Test  #2: ConfigTest.LoadsDeterministicFixture ........................................   Passed    0.02 sec
+      Start  3: ConfigTest.RejectsUnknownKey
+ 3/32 Test  #3: ConfigTest.RejectsUnknownKey ................................................   Passed    0.02 sec
+      Start  4: ConfigTest.RejectsDuplicateKey
+ 4/32 Test  #4: ConfigTest.RejectsDuplicateKey ..............................................   Passed    0.02 sec
+      Start  5: ConfigTest.RejectsMalformedLine
+ 5/32 Test  #5: ConfigTest.RejectsMalformedLine .............................................   Passed    0.02 sec
+      Start  6: ConfigTest.RejectsOutOfRangeValues
+ 6/32 Test  #6: ConfigTest.RejectsOutOfRangeValues ..........................................   Passed    0.02 sec
+      Start  7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold
+ 7/32 Test  #7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold ..........................   Passed    0.02 sec
+      Start  8: ConfigTest.RejectsNonLoopbackBootstrapBind
+ 8/32 Test  #8: ConfigTest.RejectsNonLoopbackBootstrapBind ..................................   Passed    0.02 sec
+      Start  9: ConfigTest.RejectsOversizedInput
+ 9/32 Test  #9: ConfigTest.RejectsOversizedInput ............................................   Passed    0.02 sec
+      Start 10: ConfigTest.RejectsMissingFile
+10/32 Test #10: ConfigTest.RejectsMissingFile ...............................................   Passed    0.02 sec
+      Start 11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody
+11/32 Test #11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody .............................   Passed    0.02 sec
+      Start 12: FrameDecoderTest.ExtractsCoalescedFrames
+12/32 Test #12: FrameDecoderTest.ExtractsCoalescedFrames ....................................   Passed    0.02 sec
+      Start 13: FrameDecoderTest.RejectsZeroAndOversizedLengths
+13/32 Test #13: FrameDecoderTest.RejectsZeroAndOversizedLengths .............................   Passed    0.02 sec
+      Start 14: FrameDecoderTest.EnforcesInputBufferBound
+14/32 Test #14: FrameDecoderTest.EnforcesInputBufferBound ...................................   Passed    0.02 sec
+      Start 15: ProtocolTest.ParsesAndEvaluatesNormalTelemetry
+15/32 Test #15: ProtocolTest.ParsesAndEvaluatesNormalTelemetry ..............................   Passed    0.02 sec
+      Start 16: ProtocolTest.WarningThresholdIsInclusive
+16/32 Test #16: ProtocolTest.WarningThresholdIsInclusive ....................................   Passed    0.02 sec
+      Start 17: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples
+17/32 Test #17: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples ........................   Passed    0.02 sec
+      Start 18: ProtocolTest.ParsesStrictStatusRequest
+18/32 Test #18: ProtocolTest.ParsesStrictStatusRequest ......................................   Passed    0.02 sec
+      Start 19: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples
+19/32 Test #19: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples ..........................   Passed    0.02 sec
+      Start 20: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson
+20/32 Test #20: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson .......................   Passed    0.02 sec
+      Start 21: ProtocolTest.FailureResponseNeverLooksHealthy
+21/32 Test #21: ProtocolTest.FailureResponseNeverLooksHealthy ...............................   Passed    0.02 sec
+      Start 22: ProtocolTest.FramesSerializedPayload
+22/32 Test #22: ProtocolTest.FramesSerializedPayload ........................................   Passed    0.02 sec
+      Start 23: BoundedPriorityQueueTest.EnforcesCapacityAndClosure
+23/32 Test #23: BoundedPriorityQueueTest.EnforcesCapacityAndClosure .........................   Passed    0.02 sec
+      Start 24: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation
+24/32 Test #24: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation .........   Passed    0.02 sec
+      Start 25: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend
+25/32 Test #25: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend ...   Passed    0.02 sec
+      Start 26: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission
+26/32 Test #26: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission .....   Passed    0.02 sec
+      Start 27: UniqueFdTest.OwnsAndClosesDescriptor
+27/32 Test #27: UniqueFdTest.OwnsAndClosesDescriptor ........................................   Passed    0.02 sec
+      Start 28: UniqueFdTest.MoveTransfersSingleOwnership
+28/32 Test #28: UniqueFdTest.MoveTransfersSingleOwnership ...................................   Passed    0.02 sec
+      Start 29: UniqueFdTest.ReleaseRelinquishesOwnership
+29/32 Test #29: UniqueFdTest.ReleaseRelinquishesOwnership ...................................   Passed    0.02 sec
+      Start 30: edge_network_integration
+30/32 Test #30: edge_network_integration ....................................................   Passed    0.54 sec
+      Start 31: edge_concurrency_integration
+31/32 Test #31: edge_concurrency_integration ................................................   Passed    1.09 sec
+      Start 32: edge_supervisor_integration
+32/32 Test #32: edge_supervisor_integration .................................................   Passed    0.96 sec
+
+100% tests passed, 0 tests failed out of 32
+
+Total Test time (real) =   4.05 sec
+== configure: asan ==
+Preset CMake variables:
+
+  BUILD_TESTING="ON"
+  CMAKE_BUILD_TYPE="Debug"
+  CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+  EDGESENTINEL_SANITIZER="address"
+  EDGESENTINEL_WARNINGS_AS_ERRORS="ON"
+
+-- Using the multi-header code from /mnt/d/c++/EdgeSentinel/build/asan/_deps/nlohmann_json-src/include/
+-- Configuring done (3.9s)
+-- Generating done (0.7s)
+-- Build files have been written to: /mnt/d/c++/EdgeSentinel/build/asan
+== build: asan ==
+[1/14] Building CXX object CMakeFiles/edge_daemon.dir/apps/daemon/main.cpp.o
+[2/14] Building CXX object CMakeFiles/edge_core.dir/src/core/config.cpp.o
+[3/14] Building CXX object CMakeFiles/edge_supervisor.dir/apps/supervisor/main.cpp.o
+[4/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/frame_decoder_test.cpp.o
+[5/14] Building CXX object CMakeFiles/edge_core.dir/src/core/work_scheduler.cpp.o
+[6/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/config_test.cpp.o
+[7/14] Building CXX object CMakeFiles/edge_core.dir/src/net/reactor.cpp.o
+[8/14] Building CXX object CMakeFiles/edge_core.dir/src/core/protocol.cpp.o
+[9/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/work_scheduler_test.cpp.o
+[10/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/protocol_test.cpp.o
+[11/14] Linking CXX static library libedge_core.a
+[12/14] Linking CXX executable edge_supervisor
+[13/14] Linking CXX executable edge_daemon
+[14/14] Linking CXX executable edge_unit_tests
+== test: asan ==
+Test project /mnt/d/c++/EdgeSentinel/build/asan
+      Start  1: ConfigTest.UsesDocumentedDefaults
+ 1/32 Test  #1: ConfigTest.UsesDocumentedDefaults ...........................................   Passed    0.22 sec
+      Start  2: ConfigTest.LoadsDeterministicFixture
+ 2/32 Test  #2: ConfigTest.LoadsDeterministicFixture ........................................   Passed    0.26 sec
+      Start  3: ConfigTest.RejectsUnknownKey
+ 3/32 Test  #3: ConfigTest.RejectsUnknownKey ................................................   Passed    0.25 sec
+      Start  4: ConfigTest.RejectsDuplicateKey
+ 4/32 Test  #4: ConfigTest.RejectsDuplicateKey ..............................................   Passed    0.26 sec
+      Start  5: ConfigTest.RejectsMalformedLine
+ 5/32 Test  #5: ConfigTest.RejectsMalformedLine .............................................   Passed    0.25 sec
+      Start  6: ConfigTest.RejectsOutOfRangeValues
+ 6/32 Test  #6: ConfigTest.RejectsOutOfRangeValues ..........................................   Passed    0.22 sec
+      Start  7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold
+ 7/32 Test  #7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold ..........................   Passed    0.22 sec
+      Start  8: ConfigTest.RejectsNonLoopbackBootstrapBind
+ 8/32 Test  #8: ConfigTest.RejectsNonLoopbackBootstrapBind ..................................   Passed    0.22 sec
+      Start  9: ConfigTest.RejectsOversizedInput
+ 9/32 Test  #9: ConfigTest.RejectsOversizedInput ............................................   Passed    0.24 sec
+      Start 10: ConfigTest.RejectsMissingFile
+10/32 Test #10: ConfigTest.RejectsMissingFile ...............................................   Passed    0.21 sec
+      Start 11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody
+11/32 Test #11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody .............................   Passed    0.21 sec
+      Start 12: FrameDecoderTest.ExtractsCoalescedFrames
+12/32 Test #12: FrameDecoderTest.ExtractsCoalescedFrames ....................................   Passed    0.21 sec
+      Start 13: FrameDecoderTest.RejectsZeroAndOversizedLengths
+13/32 Test #13: FrameDecoderTest.RejectsZeroAndOversizedLengths .............................   Passed    0.19 sec
+      Start 14: FrameDecoderTest.EnforcesInputBufferBound
+14/32 Test #14: FrameDecoderTest.EnforcesInputBufferBound ...................................   Passed    0.21 sec
+      Start 15: ProtocolTest.ParsesAndEvaluatesNormalTelemetry
+15/32 Test #15: ProtocolTest.ParsesAndEvaluatesNormalTelemetry ..............................   Passed    0.25 sec
+      Start 16: ProtocolTest.WarningThresholdIsInclusive
+16/32 Test #16: ProtocolTest.WarningThresholdIsInclusive ....................................   Passed    0.24 sec
+      Start 17: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples
+17/32 Test #17: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples ........................   Passed    0.23 sec
+      Start 18: ProtocolTest.ParsesStrictStatusRequest
+18/32 Test #18: ProtocolTest.ParsesStrictStatusRequest ......................................   Passed    0.22 sec
+      Start 19: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples
+19/32 Test #19: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples ..........................   Passed    0.28 sec
+      Start 20: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson
+20/32 Test #20: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson .......................   Passed    0.26 sec
+      Start 21: ProtocolTest.FailureResponseNeverLooksHealthy
+21/32 Test #21: ProtocolTest.FailureResponseNeverLooksHealthy ...............................   Passed    0.25 sec
+      Start 22: ProtocolTest.FramesSerializedPayload
+22/32 Test #22: ProtocolTest.FramesSerializedPayload ........................................   Passed    0.22 sec
+      Start 23: BoundedPriorityQueueTest.EnforcesCapacityAndClosure
+23/32 Test #23: BoundedPriorityQueueTest.EnforcesCapacityAndClosure .........................   Passed    0.24 sec
+      Start 24: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation
+24/32 Test #24: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation .........   Passed    0.24 sec
+      Start 25: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend
+25/32 Test #25: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend ...   Passed    0.23 sec
+      Start 26: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission
+26/32 Test #26: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission .....   Passed    0.23 sec
+      Start 27: UniqueFdTest.OwnsAndClosesDescriptor
+27/32 Test #27: UniqueFdTest.OwnsAndClosesDescriptor ........................................   Passed    0.21 sec
+      Start 28: UniqueFdTest.MoveTransfersSingleOwnership
+28/32 Test #28: UniqueFdTest.MoveTransfersSingleOwnership ...................................   Passed    0.22 sec
+      Start 29: UniqueFdTest.ReleaseRelinquishesOwnership
+29/32 Test #29: UniqueFdTest.ReleaseRelinquishesOwnership ...................................   Passed    0.21 sec
+      Start 30: edge_network_integration
+30/32 Test #30: edge_network_integration ....................................................   Passed    0.74 sec
+      Start 31: edge_concurrency_integration
+31/32 Test #31: edge_concurrency_integration ................................................   Passed    1.09 sec
+      Start 32: edge_supervisor_integration
+32/32 Test #32: edge_supervisor_integration .................................................   Passed    1.53 sec
+
+100% tests passed, 0 tests failed out of 32
+
+Total Test time (real) =  11.05 sec
+== configure: tsan ==
+Preset CMake variables:
+
+  BUILD_TESTING="ON"
+  CMAKE_BUILD_TYPE="Debug"
+  CMAKE_EXPORT_COMPILE_COMMANDS="ON"
+  EDGESENTINEL_SANITIZER="thread"
+  EDGESENTINEL_WARNINGS_AS_ERRORS="ON"
+
+-- Using the multi-header code from /mnt/d/c++/EdgeSentinel/build/tsan/_deps/nlohmann_json-src/include/
+-- WSL2 detected: TSan tests will run with ASLR disabled
+-- Configuring done (3.9s)
+-- Generating done (0.7s)
+-- Build files have been written to: /mnt/d/c++/EdgeSentinel/build/tsan
+== build: tsan ==
+[1/14] Building CXX object CMakeFiles/edge_daemon.dir/apps/daemon/main.cpp.o
+[2/14] Building CXX object CMakeFiles/edge_core.dir/src/core/config.cpp.o
+[3/14] Building CXX object CMakeFiles/edge_supervisor.dir/apps/supervisor/main.cpp.o
+[4/14] Building CXX object CMakeFiles/edge_core.dir/src/core/work_scheduler.cpp.o
+[5/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/frame_decoder_test.cpp.o
+[6/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/config_test.cpp.o
+[7/14] Building CXX object CMakeFiles/edge_core.dir/src/net/reactor.cpp.o
+[8/14] Building CXX object CMakeFiles/edge_core.dir/src/core/protocol.cpp.o
+[9/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/work_scheduler_test.cpp.o
+[10/14] Building CXX object CMakeFiles/edge_unit_tests.dir/tests/unit/protocol_test.cpp.o
+[11/14] Linking CXX static library libedge_core.a
+[12/14] Linking CXX executable edge_supervisor
+[13/14] Linking CXX executable edge_daemon
+[14/14] Linking CXX executable edge_unit_tests
+== test: tsan ==
+Test project /mnt/d/c++/EdgeSentinel/build/tsan
+      Start  1: ConfigTest.UsesDocumentedDefaults
+ 1/32 Test  #1: ConfigTest.UsesDocumentedDefaults ...........................................   Passed    0.05 sec
+      Start  2: ConfigTest.LoadsDeterministicFixture
+ 2/32 Test  #2: ConfigTest.LoadsDeterministicFixture ........................................   Passed    0.06 sec
+      Start  3: ConfigTest.RejectsUnknownKey
+ 3/32 Test  #3: ConfigTest.RejectsUnknownKey ................................................   Passed    0.06 sec
+      Start  4: ConfigTest.RejectsDuplicateKey
+ 4/32 Test  #4: ConfigTest.RejectsDuplicateKey ..............................................   Passed    0.06 sec
+      Start  5: ConfigTest.RejectsMalformedLine
+ 5/32 Test  #5: ConfigTest.RejectsMalformedLine .............................................   Passed    0.09 sec
+      Start  6: ConfigTest.RejectsOutOfRangeValues
+ 6/32 Test  #6: ConfigTest.RejectsOutOfRangeValues ..........................................   Passed    0.06 sec
+      Start  7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold
+ 7/32 Test  #7: ConfigTest.RejectsInvalidNetworkBoundsAndThreshold ..........................   Passed    0.05 sec
+      Start  8: ConfigTest.RejectsNonLoopbackBootstrapBind
+ 8/32 Test  #8: ConfigTest.RejectsNonLoopbackBootstrapBind ..................................   Passed    0.05 sec
+      Start  9: ConfigTest.RejectsOversizedInput
+ 9/32 Test  #9: ConfigTest.RejectsOversizedInput ............................................   Passed    0.05 sec
+      Start 10: ConfigTest.RejectsMissingFile
+10/32 Test #10: ConfigTest.RejectsMissingFile ...............................................   Passed    0.05 sec
+      Start 11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody
+11/32 Test #11: FrameDecoderTest.AcceptsFragmentedHeaderAndBody .............................   Passed    0.05 sec
+      Start 12: FrameDecoderTest.ExtractsCoalescedFrames
+12/32 Test #12: FrameDecoderTest.ExtractsCoalescedFrames ....................................   Passed    0.04 sec
+      Start 13: FrameDecoderTest.RejectsZeroAndOversizedLengths
+13/32 Test #13: FrameDecoderTest.RejectsZeroAndOversizedLengths .............................   Passed    0.05 sec
+      Start 14: FrameDecoderTest.EnforcesInputBufferBound
+14/32 Test #14: FrameDecoderTest.EnforcesInputBufferBound ...................................   Passed    0.05 sec
+      Start 15: ProtocolTest.ParsesAndEvaluatesNormalTelemetry
+15/32 Test #15: ProtocolTest.ParsesAndEvaluatesNormalTelemetry ..............................   Passed    0.07 sec
+      Start 16: ProtocolTest.WarningThresholdIsInclusive
+16/32 Test #16: ProtocolTest.WarningThresholdIsInclusive ....................................   Passed    0.05 sec
+      Start 17: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples
+17/32 Test #17: ProtocolTest.RmsRemainsFiniteForFiniteExtremeSamples ........................   Passed    0.05 sec
+      Start 18: ProtocolTest.ParsesStrictStatusRequest
+18/32 Test #18: ProtocolTest.ParsesStrictStatusRequest ......................................   Passed    0.06 sec
+      Start 19: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples
+19/32 Test #19: ProtocolTest.RejectsUnknownFieldsAndInvalidSamples ..........................   Passed    0.07 sec
+      Start 20: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson
+20/32 Test #20: ProtocolTest.RejectsUnsafeIdentifiersAndMalformedJson .......................   Passed    0.06 sec
+      Start 21: ProtocolTest.FailureResponseNeverLooksHealthy
+21/32 Test #21: ProtocolTest.FailureResponseNeverLooksHealthy ...............................   Passed    0.06 sec
+      Start 22: ProtocolTest.FramesSerializedPayload
+22/32 Test #22: ProtocolTest.FramesSerializedPayload ........................................   Passed    0.05 sec
+      Start 23: BoundedPriorityQueueTest.EnforcesCapacityAndClosure
+23/32 Test #23: BoundedPriorityQueueTest.EnforcesCapacityAndClosure .........................   Passed    0.05 sec
+      Start 24: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation
+24/32 Test #24: BoundedPriorityQueueTest.LimitsHighPriorityBurstToPreventStarvation .........   Passed    0.05 sec
+      Start 25: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend
+25/32 Test #25: WorkSchedulerTest.InjectedClockExpiresBeforeDispatchWithoutCallingBackend ...   Passed    0.06 sec
+      Start 26: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission
+26/32 Test #26: WorkSchedulerTest.SaturationRejectsAndShutdownAccountsForEveryAdmission .....   Passed    0.06 sec
+      Start 27: UniqueFdTest.OwnsAndClosesDescriptor
+27/32 Test #27: UniqueFdTest.OwnsAndClosesDescriptor ........................................   Passed    0.05 sec
+      Start 28: UniqueFdTest.MoveTransfersSingleOwnership
+28/32 Test #28: UniqueFdTest.MoveTransfersSingleOwnership ...................................   Passed    0.06 sec
+      Start 29: UniqueFdTest.ReleaseRelinquishesOwnership
+29/32 Test #29: UniqueFdTest.ReleaseRelinquishesOwnership ...................................   Passed    0.05 sec
+      Start 30: edge_network_integration
+30/32 Test #30: edge_network_integration ....................................................   Passed    0.62 sec
+      Start 31: edge_concurrency_integration
+31/32 Test #31: edge_concurrency_integration ................................................   Passed    1.18 sec
+      Start 32: edge_supervisor_integration
+32/32 Test #32: edge_supervisor_integration .................................................   Passed    1.12 sec
+
+100% tests passed, 0 tests failed out of 32
+
+Total Test time (real) =   5.41 sec
+PASS: systems verification checks

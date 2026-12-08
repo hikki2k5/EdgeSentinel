@@ -1,4 +1,4 @@
 # Models
 
-No model artifact exists in M0. Model provenance, manifest, reproducible export, and checksums are
-introduced only in the approved Phase 2 milestone.
+No model artifact is included. AI inference and model deployment are outside the current project
+scope.

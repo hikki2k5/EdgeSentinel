@@ -13,7 +13,7 @@ The SIL runner uses seed 20261204 and executes nominal/warning/invalid, overload
 crash/watchdog/recovery, and HMI state scenarios. Final result: 4/4.
 
 WSLg uses XWayland for this environment, so launch with `QT_QPA_PLATFORM=xcb`. Evidence and
-screenshots are in `evidence/2026-12-04-m9-qt/`.
+screenshots are in `evidence/2026-12-04-hmi/`.
 
 ## Complete local demonstration
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M3 supervisor crash, heartbeat-stall, recovery, and restart-cap checks."""
+"""Supervisor crash, heartbeat-stall, recovery, and restart-cap checks."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ def main() -> int:
         second_config = Path(directory) / "restart-cap.conf"
         write_config(second_config, second_port)
         restart_cap_scenario(arguments.supervisor, arguments.daemon, second_config, second_port)
-    print("M3 supervisor integration scenarios: PASS")
+    print("Supervisor integration scenarios: PASS")
     return 0
 
 

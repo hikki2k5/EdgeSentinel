@@ -10,5 +10,5 @@ repetitions. Each client sends valid 256-sample telemetry and waits for its resp
 | 3 | 360.9 | 44.07 ms | 47.95 ms | 49.04 ms | 8.91% | 4516 KiB | 0/0 |
 
 FD count was 7. Queue high-water was 14, 2, and 2 against capacity 256. Raw samples are in
-`evidence/2026-12-04-m10/benchmark.json`. These are WSL2 host results, not ARM, physical-equipment,
+`evidence/2026-12-04-final-verification/benchmark.json`. These are WSL2 host results, not ARM, physical-equipment,
 production, or hard-real-time measurements.

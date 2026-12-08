@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M1 loopback integration checks using only the Python standard library."""
+"""Loopback integration checks using only the Python standard library."""
 
 from __future__ import annotations
 
@@ -258,7 +258,7 @@ def main() -> int:
             if process.poll() is None:
                 process.kill()
                 process.communicate(timeout=TIMEOUT_SECONDS)
-    print("M1 network integration scenarios: PASS")
+    print("Network integration scenarios: PASS")
     return 0
 
 

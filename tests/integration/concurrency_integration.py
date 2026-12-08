@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M2 bounded scheduling, deadline, orphan-completion, and shutdown checks."""
+"""Bounded scheduling, deadline, orphan-completion, and shutdown checks."""
 
 from __future__ import annotations
 
@@ -195,7 +195,7 @@ def main() -> int:
             if process.poll() is None:
                 process.kill()
                 process.communicate(timeout=TIMEOUT_SECONDS)
-    print("M2 concurrency integration scenarios: PASS")
+    print("Concurrency integration scenarios: PASS")
     return 0
 
 

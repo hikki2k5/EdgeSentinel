@@ -1,0 +1,41 @@
+EdgeSentinel bootstrap environment inspection
+Date (client timezone Asia/Saigon): 2026-12-04
+
+HISTORICAL INITIAL WINDOWS INSPECTION. See `wsl-environment.txt` for the Linux environment used for
+the final bootstrap verification.
+
+Repository before implementation:
+  git status --short --branch
+  ## No commits yet on main...origin/main [gone]
+  ?? AGENTS.md
+  ?? START_PROMPT.txt
+  ?? docs/
+
+Host:
+  PowerShell: 5.1.26100.7920
+  OS API: Microsoft Windows NT 10.0.26200.0
+  Detailed CIM OS/host query: BLOCKED (access denied)
+
+Available:
+  git version 2.44.0.windows.1
+  Python 3.12.1 (via py -3.12)
+  pip 23.3.1
+  WSL default version 2 feature present
+
+Unavailable on PATH:
+  cmake, ctest, ninja
+  gcc, g++, clang, clang++, cl
+  clang-format, clang-tidy
+
+WSL:
+  No installed distributions. Linux compiler/tool versions could not be queried.
+
+No global software was installed.
+
+Repo-local verification tools installed after inspection (ignored `.venv`):
+  CMake 3.30.5
+  Ninja 1.11.1.1
+  clang-format 18.1.8
+
+These tools do not supply a C++ compiler or Linux runtime.
+

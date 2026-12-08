@@ -1,0 +1,42 @@
+EdgeSentinel networking / P1-02 / P1-03 verification
+Date (Asia/Saigon): 2026-12-04
+
+Implementation:
+  Move-only UniqueFd with single close ownership.
+  Bounded 4-byte big-endian FrameDecoder.
+  Pinned nlohmann/json v3.11.3 strict telemetry/status schema.
+  Deterministic finite-safe RMS/peak threshold backend.
+  Nonblocking loopback listener and level-triggered epoll reactor.
+  Reactor-only socket reads/writes; accept/read/write work budgets.
+  Bounded clients, input, output, outstanding IDs, and deterministic signal shutdown.
+
+Dependency:
+  Official nlohmann/json v3.11.3 release archive.
+  SHA-256 d6c65aca6b1ed68e7a182f4757257b107ae403032760ed6ef121c9d55e81757d.
+
+Final mandatory command:
+  bash scripts/verify.sh --all
+
+Final actual results with the explicit 128-byte per-event write budget:
+  dev: 26/26 PASS (2.08 s)
+  release: 26/26 PASS (2.00 s)
+  ASan+UBSan: 26/26 PASS (5.66 s), no finding
+  TSan: 26/26 PASS (2.91 s), no finding
+  Total preset executions: 104 passed, 0 failed.
+  edge MinSizeRel core/daemon/supervisor build: PASS.
+
+Coverage includes:
+  Config bounds; FD close/move/release; fragmented/coalesced/zero/oversized/overflow framing;
+  strict schema and safe identifiers; NORMAL/WARNING/UNKNOWN semantics; finite extreme RMS;
+  nominal TCP; fragmented and coalesced requests; duplicate outstanding ID; malformed JSON;
+  invalid framing closure; half-close; reconnect; 16 simultaneous clients; slow reader;
+  forced output cap closure and post-overload reconnect; 64-cycle FD cleanup; SIGTERM shutdown.
+
+Corrections made during verification:
+  Fixed JSON object-key iteration compile error under -Werror.
+  Replaced a slow Git population with checksum-pinned official release archive.
+  Fixed EPOLLRDHUP handling so readable buffered data is not dropped.
+  Made signal-mask restoration exception-safe.
+  Reworked RMS calculation to remain finite for finite extreme samples.
+
+concurrency queues/workers/deadlines and supervisor supervisor behavior are not claimed by this evidence.
